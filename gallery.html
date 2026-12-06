@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Real $0 Receipts from people who spent Black Friday together instead of shopping.">
+<title>The $0 Receipt — Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--bg:#000;--surface:#111;--surface-2:#1b1b1b;--line:#2b2b2b;--muted:#a8a8a8;--accent:#ffd84d;--accent-ink:#111;--font:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#fff;font-family:var(--font);line-height:1.5}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;border:1.5px solid transparent;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#fff}
+.btn.dark{background:var(--surface-2);border-color:var(--line);color:#fff}
+.btn[disabled]{opacity:.5;cursor:progress}
+
+.head{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#3a2a12 0%,#120d07 50%,#000 100%)}
+.head video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.head::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.55) 50%,#000 100%)}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,4vw,40px)}
+.brand{font-weight:900;letter-spacing:-.6px;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.bar a.back{font-weight:600;font-size:14px;text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.bar a.back:hover{background:rgba(255,255,255,.12)}
+.head-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:clamp(40px,10vh,110px) clamp(16px,4vw,40px) 36px}
+.head h1{font-size:clamp(40px,8vw,96px);line-height:.94;letter-spacing:-.05em;font-weight:900;margin:0 0 14px;max-width:12ch}
+.head h1 em{font-style:normal;color:var(--accent)}
+.head p{margin:0 0 22px;max-width:40ch;color:#e6e6e6;font-size:clamp(16px,2vw,19px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px}
+.stat{padding:16px;border-radius:18px;background:rgba(17,17,17,.75);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:clamp(24px,4vw,34px);letter-spacing:-1px;line-height:1.1}
+.stat span{font-size:12px;color:#cfcfcf;font-weight:600}
+.head p.top{margin:14px 0 0;max-width:760px;font-size:14px;color:#ddd}
+.top b{color:#fff}
+
+main{max-width:1200px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px}
+.status{color:var(--muted);font-size:14px;margin:0 0 18px;min-height:1.5em}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{margin:0;background:#fff;color:#111;border-radius:6px;overflow:hidden;position:relative}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+.card .body{padding:16px 16px 14px}
+.c-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.6px;color:#555;font-weight:600;text-transform:uppercase}
+.c-name{font-weight:800;font-size:16px;margin:6px 0 2px;letter-spacing:-.2px;overflow-wrap:anywhere}
+.dash{border-top:1.5px dashed #9a9a9a;margin:10px 0}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.6}
+.line span:first-child{min-width:0;overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+.total strong{font-size:26px;letter-spacing:-1px}
+.memo{font-size:14px;margin:8px 0 0;color:#333;font-style:italic;overflow-wrap:anywhere}
+.empty{text-align:center;padding:60px 20px;border:1.5px dashed #333;border-radius:24px;color:var(--muted)}
+.empty h2{color:#fff;margin:0 0 8px;font-size:26px;letter-spacing:-.5px}
+.empty p{margin:0 0 18px}
+.more{display:flex;justify-content:center;margin-top:10px}
+.foot{max-width:1200px;margin:0 auto;padding:26px clamp(16px,4vw,40px) 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot p{margin:6px 0}
+@media (max-width:420px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="head">
+  <video id="head-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-2-poster.jpg" aria-hidden="true">
+    <source src="assets/hero-2.mp4" type="video/mp4">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="The $0 Receipt, home">THE <span>$0</span> RECEIPT</a>
+    <a class="back" href="index.html#app">Make yours →</a>
+  </div>
+  <div class="head-inner">
+    <h1>Days that cost <em>$0.</em></h1>
+    <p>Real receipts from people who spent the day together instead of shopping.</p>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="s-receipts">—</b><span>receipts made</span></div>
+      <div class="stat"><b id="s-minutes">—</b><span>time spent together</span></div>
+      <div class="stat"><b>$0.00</b><span>spent on these moments</span></div>
+    </div>
+    <p class="top" id="s-top" hidden></p>
+  </div>
+</header>
+
+<main>
+  <p class="status" id="status" aria-live="polite">Loading receipts…</p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h2 id="empty-title">No receipts yet</h2>
+    <p id="empty-text">Be the first to share a day that cost $0.</p>
+    <a class="btn primary" href="index.html#app">Make your $0 Receipt</a>
+  </div>
+  <div class="more"><button type="button" class="btn dark" id="more" hidden>Load more</button></div>
+</main>
+
+<footer class="foot">
+  <p>Only receipts people chose to make public appear here. Want one removed? Contact the student team.</p>
+  <p>The $0 Receipt · A student design research project at The New School · Background video: Pexels.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=window.ZR_CONFIG||{};
+const READY=!!(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!/^YOUR_/.test(CFG.SUPABASE_URL)&&!/^YOUR_/.test(CFG.SUPABASE_ANON_KEY));
+const sb=READY?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const PAGE=24;
+const LABELS={walk:'Take a walk together',cook:'Cook something together',repair:'Fix something',pass:'Pass something along',unplug:'Put the phones away',kind:'Help someone out',custom:'Their own ideas'};
+let loaded=[],exhausted=false,busy=false;
+
+(function(){const v=$('head-video');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}v.querySelector('source:last-of-type').addEventListener('error',()=>{v.hidden=true})})();
+
+function mins(n){n=Number(n)||0;if(!n)return '—';if(n<60)return `${n} min`;const h=Math.floor(n/60),m=n%60;return h>=100?`${h.toLocaleString('en-US')} hrs`:`${h}h${m?' '+m+'m':''}`}
+function fmtDate(d){if(!d)return '';const t=new Date(d+'T12:00:00');return isNaN(t)?'':t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function safeUrl(u){try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return ''}}
+
+function card(r){
+  const acts=Array.isArray(r.activities)?r.activities:[];
+  const photo=safeUrl(r.photo_url);
+  return `<article class="card">${photo?`<img src="${esc(photo)}" alt="Photo shared with this receipt" loading="lazy">`:''}
+  <div class="body"><div class="c-top"><span>${esc(fmtDate(r.receipt_date))||'A good day'}</span><span>$0 receipt</span></div>
+  ${r.name?`<div class="c-name">${esc(r.name)}</div>`:''}
+  <div class="dash"></div>
+  ${acts.map(a=>`<div class="line"><span>${esc(a.title)}</span><span>${a.minutes?esc(mins(a.minutes)):'—'}</span></div>`).join('')}
+  <div class="dash"></div>
+  <div class="total"><span>YOU SPENT</span><strong>$0.00</strong></div>
+  ${r.memory?`<p class="memo">“${esc(r.memory)}”</p>`:''}</div></article>`;
+}
+function render(){
+  $('grid').innerHTML=loaded.map(card).join('');
+  $('empty').hidden=loaded.length>0;
+  $('more').hidden=exhausted||!loaded.length;
+  $('status').textContent=loaded.length?`Showing ${loaded.length} receipt${loaded.length===1?'':'s'}, newest first.`:'';
+}
+async function fetchPage(from,to){
+  const {data,error}=await sb.from('receipts').select('id,created_at,name,receipt_date,activities,total_minutes,memory,photo_url').order('created_at',{ascending:false}).range(from,to);
+  if(error)throw error;return data||[];
+}
+async function loadMore(){
+  if(busy||exhausted)return;busy=true;$('more').disabled=true;$('more').textContent='Loading…';
+  try{const rows=await fetchPage(loaded.length,loaded.length+PAGE-1);const ids=new Set(loaded.map(r=>r.id));loaded.push(...rows.filter(r=>!ids.has(r.id)));if(rows.length<PAGE)exhausted=true;render()}
+  catch(e){console.error(e);$('status').textContent='We couldn\'t load more receipts. Try again in a moment.'}
+  busy=false;$('more').disabled=false;$('more').textContent='Load more';
+}
+async function refreshNew(){
+  if(busy)return;
+  try{const rows=await fetchPage(0,PAGE-1);const ids=new Set(loaded.map(r=>r.id));const fresh=rows.filter(r=>!ids.has(r.id));if(fresh.length){loaded=[...fresh,...loaded];render()}}catch(e){console.error(e)}
+}
+async function loadStats(){
+  try{
+    const {data,error}=await sb.rpc('receipt_stats');if(error)throw error;
+    $('s-receipts').textContent=(data.total||0).toLocaleString('en-US');
+    $('s-minutes').textContent=mins(data.minutes);
+    const top=(data.top_moments||[]).filter(t=>LABELS[t.id]).slice(0,3);
+    if(top.length){$('s-top').innerHTML='Most chosen: '+top.map(t=>`<b>${esc(LABELS[t.id])}</b> (${t.n})`).join(' · ');$('s-top').hidden=false}
+  }catch(e){console.error(e)}
+}
+$('more').addEventListener('click',loadMore);
+
+if(!READY){
+  $('status').textContent='';$('empty-title').textContent='The gallery isn\'t connected yet';
+  $('empty-text').textContent='Once it\'s live, receipts people choose to share will show up here.';$('empty').hidden=false;
+}else{
+  Promise.all([loadMore(),loadStats()]);
+  setInterval(()=>{if(!document.hidden){refreshNew();loadStats()}},60000);
+}
+</script>
+</body>
+</html>

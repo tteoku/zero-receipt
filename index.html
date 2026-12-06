@@ -1,184 +1,640 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f6ef"><title>The $0 Receipt — Spend time, not money</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Spend Black Friday with people you love, not in the checkout line. Pick a few moments, snap a photo and get a $0 receipt of your day.">
+<title>The $0 Receipt — Spend the day, not the money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{--ink:#302b29;--muted:#827773;--paper:#fbf8f3;--white:#fffdf9;--line:#e7ded7;--lime:#dfe7d5;--pink:#f3e0db;--yellow:#f2e2c9;--lav:#eae5e1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans',Arial,sans-serif;font-size:15px}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 27px}.top{border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:0;z-index:10}.top-inner{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}.brand{font-size:18px;font-weight:900;letter-spacing:-.7px;white-space:nowrap}.brand span{font-weight:400}.nav{display:flex;align-items:center;gap:17px}.nav a{font-size:12px;text-decoration:none;color:var(--ink)}.micro{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:800}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;padding-top:82px;padding-bottom:84px;align-items:center}.hero h1{font-size:clamp(54px,7.4vw,99px);line-height:.98;letter-spacing:-5.8px;max-width:690px;margin:18px 0 25px;font-weight:850}.hero h1 em{font-style:normal;position:relative}.hero h1 em:after{content:'';position:absolute;height:12px;background:var(--yellow);left:0;right:0;bottom:5px;z-index:-1}.lead{font-size:17px;line-height:1.7;max-width:530px;color:#5b5e54}.pill{border:1px solid var(--ink);border-radius:99px;padding:8px 13px;font-size:11px;font-weight:750;display:inline-block}.actions{display:flex;gap:10px;margin-top:31px;flex-wrap:wrap}.btn{border:1.4px solid var(--ink);background:var(--ink);color:white;padding:15px 21px;font-weight:750;border-radius:4px;transition:transform .15s}.btn:hover{transform:translateY(-2px)}.btn.light{background:transparent;color:var(--ink)}.btn.soft{background:var(--yellow);color:var(--ink)}.receipt-hero{position:relative;padding:26px 14px}.hero-accent{width:130px;height:130px;border-radius:50%;background:var(--lime);position:absolute;right:-10px;top:-6px}.receipt{position:relative;background:#fff;box-shadow:0 15px 38px #292a1d1b;padding:34px 31px 25px;max-width:390px;margin:auto;border-radius:3px}.receipt:before,.receipt:after{content:'';position:absolute;left:0;right:0;height:8px;background:linear-gradient(135deg,transparent 33%,white 33%,white 67%,transparent 67%) 0 0/12px 12px}.receipt:before{top:-7px;transform:rotate(180deg)}.receipt:after{bottom:-7px}.rbrand{text-align:center;font-weight:850;font-size:24px;letter-spacing:-1px}.rsub{text-align:center;font-size:10px;letter-spacing:1.2px;margin:6px 0 24px}.dash{border-top:1px dashed #aaa;margin:15px 0}.rline{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.8}.rline.small{color:#777;font-size:11px}.rtotal{display:flex;align-items:baseline;justify-content:space-between;font-size:18px;font-weight:850}.rtotal strong{font-size:42px;letter-spacing:-2px}.rfoot{text-align:center;font-size:11px;line-height:1.8;color:#777}.section{padding:72px 0}.section-title{font-size:clamp(34px,4vw,55px);font-weight:800;letter-spacing:-2px;margin:12px 0}.section-intro{color:#62655b;line-height:1.7;max-width:670px}.divider{border:0;border-top:1px solid var(--line)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.activity-card{background:var(--white);border:1px solid var(--line);border-radius:9px;min-height:195px;display:flex;flex-direction:column;gap:13px;padding:22px;text-align:left;color:var(--ink)}.activity-card:hover{border-color:var(--ink)}.activity-card.active{border:2px solid var(--ink);padding:21px;background:#f8f1e8}.activity-card strong{font-size:19px;letter-spacing:-.5px}.activity-card p{font-size:13px;line-height:1.6;color:#67695f;margin:0;flex:1}.act-head{display:flex;align-items:center;justify-content:space-between}.act-id{border-radius:99px;padding:7px 10px;background:var(--lav);font-size:11px;font-weight:800}.activity-card:nth-child(2) .act-id,.activity-card:nth-child(6) .act-id{background:var(--pink)}.activity-card:nth-child(3) .act-id{background:var(--lime)}.activity-card:nth-child(4) .act-id{background:var(--yellow)}.tick{font-size:22px;font-weight:700}.chosen{margin-top:24px;padding:18px 22px;border:1px solid var(--ink);background:var(--white);border-radius:8px}.chosen .entry{display:grid;grid-template-columns:1fr 120px 36px;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.chosen .entry:last-child{border:0}.field{width:100%;border:1px solid #c9cbc1;border-radius:5px;background:#fff;padding:12px;min-height:44px}.caption{font-size:12px;color:var(--muted);line-height:1.5}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:45px}.box{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:24px}.form-label{display:block;font-size:12px;font-weight:750;margin:17px 0 8px}.upload{display:block;text-align:center;border:1.5px dashed #aaa;border-radius:6px;padding:27px 16px;cursor:pointer;position:relative}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.preview-img{max-height:145px;max-width:100%;margin-top:12px;border-radius:5px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{border-top:2px solid var(--ink);padding-top:13px;font-size:13px}.step b{display:block;font-size:23px;margin-bottom:6px}.step p{color:#777;line-height:1.6}.survey-fields{display:grid;gap:12px}.survey-q{font-size:13px;font-weight:700;margin:10px 0 5px}.survey-opt{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.survey-opt label{cursor:pointer}.result{display:none;background:#f9f1e7}.result.show{display:block}.test-note{background:var(--lav);border-radius:7px;padding:15px 20px;font-size:13px;line-height:1.65}.sharebar{display:flex;gap:10px;flex-wrap:wrap;margin:21px 0}.tag{background:var(--lime);font-size:11px;padding:6px 9px;border-radius:20px;display:inline-block}.history-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.footer{padding:30px 0 45px;color:#777;font-size:12px;line-height:1.6;border-top:1px solid var(--line)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hide{display:none!important}.nudge{padding:12px 0;color:#6a6e63;font-size:13px}.remove{background:transparent;border:0;font-size:20px}.mini{font-size:12px}.receipt #receipt-photo{width:100%;max-height:155px;object-fit:cover;margin:12px 0 5px;display:none}.subhead{font-weight:800;font-size:22px;letter-spacing:-.4px;margin:0}.highlight{background:var(--yellow);padding:0 3px}@media(max-width:800px){.hero,.two-col{grid-template-columns:1fr}.hero{gap:27px;padding-top:55px}.grid3{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.nav{display:none}.hero h1{letter-spacing:-3px}.receipt-hero{max-width:470px;margin:auto;width:100%}}@media(max-width:520px){.grid3{grid-template-columns:1fr}.chosen .entry{grid-template-columns:1fr 90px 28px}.wrap{padding:0 17px}.section{padding:50px 0}.receipt{padding:24px}.hero{padding-bottom:55px}}
+:root{
+  --bg:#000;--surface:#111;--surface-2:#1b1b1b;--line:#2b2b2b;--text:#fff;--muted:#a8a8a8;
+  --accent:#ffd84d;--accent-ink:#111;--ok:#86e3ae;--warn:#ffb4a8;--paper:#fff;--paper-ink:#111;
+  --radius:18px;--font:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
 
-/* Warm, calm editorial refinements */
-body{font-family:'Noto Sans', 'Helvetica Neue', Arial,sans-serif;line-height:1.5}
-.top{background:rgba(255,253,249,.97)}
-.brand{font-size:17px;letter-spacing:-.45px;font-weight:800}
-.micro{font-size:11px;letter-spacing:.35px;text-transform:none;font-weight:650;color:#8c736d}
-.pill{border-color:#d7c6b9;color:#75655d;border-radius:40px;font-weight:600;letter-spacing:0;font-size:12px;background:#fff9f3}
-.hero{gap:70px;padding-top:96px;padding-bottom:92px}
-.hero h1{font-size:clamp(50px,6.4vw,82px);line-height:1.1;letter-spacing:-3.8px;font-weight:750;max-width:650px}
-.hero h1 em:after{height:9px;background:#f2dac2;bottom:4px}
-.lead{font-size:17px;color:#6c605b;line-height:1.85}
-.btn{border-radius:30px;font-weight:650;letter-spacing:0;padding:15px 24px}
-.btn.soft{background:#e9c9b5;border-color:#e9c9b5}
-.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px #846c5b14}
-.hero-accent{background:#f1ded4;width:115px;height:115px}
-.receipt{box-shadow:0 13px 37px #624a3b14;border:1px solid #f0ebe3}
-.section-title{font-weight:750;letter-spacing:-1.6px}
-.section-intro{color:#776a65}
-.activity-card{border-radius:14px;min-height:190px;transition:background .18s,border-color .18s}
-.activity-card:hover{background:#fff7f1;border-color:#d5afa0}
-.activity-card.active{border-color:#bb8675;background:#fff6f0}
-.activity-card strong{font-size:18px;letter-spacing:-.2px}
-.act-id{font-size:11px;font-weight:650;background:#f0e5dd!important;color:#826b60}
-.chosen,.box{border-radius:13px}
-.field{border-color:#dfd3cb;border-radius:8px}
-.step{border-top:1px solid #cdbcb1}
-.step b{font-weight:650;color:#9a7969}
-.test-note{background:#f5eae5}
-.result{background:#f9f1e7}
-.highlight{background:#f3e0cd}
-.tag{background:#efded1}
-@media(max-width:800px){.hero{gap:34px}.hero h1{letter-spacing:-2.2px}}
-/* High-fidelity functional iteration; preserves warm edition typography/palette */
-.custom-panel{margin-top:26px;padding:27px;background:linear-gradient(135deg,#f6e8df,#fffaf4 75%);border:1px solid #e8d1c4;border-radius:16px}
-.custom-top{display:flex;justify-content:space-between;align-items:start;gap:16px}
-.custom-panel h3{margin:6px 0 6px;font-size:25px;letter-spacing:-.7px}
-.custom-panel p{margin:4px 0 12px;color:#75665e;font-size:13px;line-height:1.6}
-.custom-spark{font-size:35px;color:#af8473;line-height:1}
-.custom-controls{display:flex;gap:10px;align-items:stretch}
-.custom-controls .field{flex:1;min-width:0;border-color:#d6bfb0}
-.mic-button{white-space:nowrap;padding:12px 17px;border-color:#cdb4a7!important}
-.mic-button.listening{background:#f4d2c5;color:#302b29;box-shadow:0 0 0 4px #e8bbac66}
-.mic-button:disabled{opacity:.55;cursor:not-allowed}
-.smart-preview{background:#fffdf9;border:1px solid #e7d6c9;border-radius:12px;padding:19px;margin-top:18px}
-.smart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700}
-.smart-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr);gap:12px;margin-top:15px}
-.smart-fields label{font-size:12px;color:#776a65;font-weight:700;display:block}
-.smart-fields input{display:block;margin-top:7px}
-.smart-preview .btn{margin-top:8px}
-.chosen{border-color:#decfc5}
-.chosen .entry{grid-template-columns:minmax(0,1fr) 150px 36px}
-.chosen .entry b{min-width:0;overflow-wrap:anywhere;line-height:1.45;font-size:13px}
-.receipt .rline>span:first-child{min-width:0;overflow-wrap:anywhere}
-.wall-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:25px}
-.wall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:25px}
-.wall-card{background:#fffdf9;border:1px solid #eadbd1;border-radius:13px;padding:22px;box-shadow:0 6px 15px #624a3b08;min-width:0}
-.wall-card-top{display:flex;justify-content:space-between;gap:12px;color:#9c8072;letter-spacing:.4px}
-.wall-card h3{font-size:18px;letter-spacing:-.3px;margin:16px 0}
-.wall-list{border-top:1px dashed #d2c1b7;border-bottom:1px dashed #d2c1b7;padding:12px 0}
-.wall-list>div{display:flex;justify-content:space-between;gap:13px;font-size:12px;line-height:1.75}
-.wall-list span:first-child{min-width:0;overflow-wrap:anywhere}
-.wall-bottom{display:flex;justify-content:space-between;gap:6px;align-items:center;padding-top:17px;color:#55453e}
-.wall-bottom strong{font-size:24px}
-.wall-bottom span{font-size:12px}
-.wall-memory{font-size:12px;color:#907a6f;font-style:italic;line-height:1.65}
-.wall-empty{grid-column:1/-1;border:1px dashed #d6bbae;border-radius:14px;padding:38px;text-align:center;color:#806d66;background:#fffaf6}
-@media(max-width:850px){.wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.custom-panel{padding:19px}.custom-controls{flex-direction:column}.smart-fields{grid-template-columns:1fr}.wall-grid{grid-template-columns:1fr}.chosen .entry{grid-template-columns:minmax(0,1fr) 110px 28px;gap:8px}.mic-button{width:100%}.wall-actions .btn{width:100%}}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15px;text-decoration:none;letter-spacing:-.1px;transition:transform .15s,background .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:#ffe57f}
+.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.dark{background:var(--surface-2);border-color:var(--line);color:#fff}
+.btn.dark:hover{border-color:#555}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%}
+.linkbtn{background:none;border:0;padding:8px 0;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 
-/* V3: planning, invitations, mood suggestions; responsive refinement */
-.starting-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:27px}
-.start-card{background:var(--white);border:1px solid #dfd0c6;border-radius:16px;min-height:165px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;color:var(--ink);transition:.2s}
-.start-card:hover,.start-card.active{border-color:#b48a76;background:#fff4ed;transform:translateY(-1px)}
-.start-card strong{font-size:21px;letter-spacing:-.3px}.start-card>span:last-child{font-size:13px;color:#776a65}.start-symbol{font-size:26px;color:#9d7969}
-.plan-panel{margin-top:22px;padding:28px;background:#f5e8dd;border-radius:16px;border:1px solid #e7d4c7}
-.plan-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.plan-heading h3{font-size:26px;letter-spacing:-.7px;margin:8px 0}.plan-heading p{color:#74645d;margin:0 0 18px}.plan-doodle{font-size:31px;color:#b48a76}
-.plan-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.plan-fields label{font-size:12px;font-weight:700;color:#776a65}.plan-fields .field{margin-top:7px}.subtle{font-weight:400;color:#998b85}
-.plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.saved-plan{margin-top:16px;padding:16px 18px;background:#fffdf9;border:1px solid #dcc7b9;border-radius:10px;line-height:1.75;font-size:13px}
-.mood-panel{background:#fffdf9;border:1px solid #e7ded7;padding:24px;border-radius:16px;margin-top:25px}.mood-panel h3{font-size:22px;letter-spacing:-.5px;margin:7px 0}.mood-panel p{font-size:13px;color:#776a65;margin:0}
-.mood-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.mood-btn{border:1px solid #d9c6ba;background:#fbf5ef;border-radius:24px;padding:10px 15px;color:#5a504a;font-size:13px}.mood-btn:hover,.mood-btn.active{border-color:#a77f6d;background:#f3ded2}
-.mood-result{margin-top:18px;padding:17px;background:#f7ebe2;border:1px solid #e6cdbd;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:15px}.mood-result p{font-size:15px;color:#4c3e38;margin:6px 0}.mood-result .btn{white-space:nowrap}
-.gentle-pause{display:flex;gap:13px;margin-top:21px;border-radius:12px;padding:17px 20px;background:#f0e7dc;align-items:center}.gentle-pause>span{font-size:25px;color:#ac7a76}.gentle-pause p{font-size:13px;color:#75665e;margin:4px 0 0}.gentle-pause strong{font-size:15px}
-.r-explain{font-size:9px;text-align:center;line-height:1.5;color:#9a8c85;margin-top:16px}
-.wall-summary{display:flex;gap:14px;margin-top:23px}.wall-summary>div{border:1px solid #eadbd1;background:#fffdf9;padding:15px 20px;min-width:140px;display:flex;flex-direction:column;gap:3px;border-radius:12px}.wall-summary strong{font-size:27px;letter-spacing:-.8px}.wall-summary span:last-child{font-size:11px;color:#87756d}
-@media(max-width:650px){.starting-choices,.plan-fields{grid-template-columns:1fr}.start-card{min-height:140px}.mood-result{flex-direction:column;align-items:stretch}.plan-panel,.mood-panel{padding:19px}.wall-summary>div{min-width:0;flex:1}.plan-actions .btn{flex:1}.mood-result .btn{width:100%}}
+/* Top bar */
+.topbar{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,40px);gap:12px}
+.brand{font-weight:900;letter-spacing:-.6px;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.topnav{display:flex;gap:6px;align-items:center}
+.topnav a{font-weight:600;font-size:14px;text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.12)}
 
-</style></head><body>
-<header class="top"><div class="wrap top-inner"><div class="brand">THE <span>$0</span> RECEIPT<span style="font-size:13px;margin-left:8px">↗</span></div><nav class="nav"><a href="#start">Start here</a><a href="#activities">Activities</a><a href="#record">Make a receipt</a><a href="#wall">Shared moments</a><a href="#reflection">Reflection</a><span class="pill">A LITTLE TIME TOGETHER</span></nav></div></header>
-<main><div class="wrap hero"><div><span class="pill">AN INVITATION FOR BLACK FRIDAY</span><h1>A day worth<br><em>remembering.</em></h1><p class="lead">Maybe today is a good day to take a walk, make dinner together, or finally fix that thing you've been putting off. Pick what feels right, and save a little memory of it here.</p><div class="actions"><a class="btn soft" href="#start" style="text-decoration:none">Start your day</a><a class="btn light" href="#how" style="text-decoration:none">How it works</a></div></div><div class="receipt-hero"><div class="hero-accent"></div><div class="receipt" aria-label="Example zero dollar receipt"><div class="rbrand">THE $0 RECEIPT</div><div class="rsub">A LITTLE MEMORY FROM TODAY</div><div class="dash"></div><div class="rline small"><span>BLACK FRIDAY / EXAMPLE</span><span>11.27</span></div><div class="dash"></div><div class="rline"><span>Family walk</span><span>45 min</span></div><div class="rline"><span>Cook dinner together</span><span>60 min</span></div><div class="rline"><span>Unplug & catch up</span><span>30 min</span></div><div class="dash"></div><div class="rline"><b>TIME WELL SPENT</b><b>135 min</b></div><div class="rtotal"><span>YOU SPENT</span><strong>$0.00</strong></div><div class="dash"></div><p class="rfoot">THANKS FOR SPENDING THIS TIME TOGETHER.</p></div></div></div>
-<div style="background:var(--yellow);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)"><div class="wrap" style="padding-top:14px;padding-bottom:14px;text-align:center;font-weight:800;font-size:13px;letter-spacing:.5px">Keep the moments. Leave the shopping rush behind.</div></div>
-<section class="wrap section starter-section" id="start"><span class="micro">COME AS YOU ARE</span><h2 class="section-title">Where are you starting?</h2><p class="section-intro">Maybe you have a plan already. Maybe you just got here. Either way works.</p>
-<div class="starting-choices" role="group" aria-label="Choose how to start"><button id="start-plan" type="button" class="start-card"><span class="start-symbol">☼</span><strong>I'm planning something</strong><span>Pick an idea and invite someone along.</span></button><button id="start-record" type="button" class="start-card"><span class="start-symbol">♡</span><strong>I already did something</strong><span>Tell us about your day and make a receipt.</span></button></div>
-<div id="planning-panel" class="plan-panel hide"><div class="plan-heading"><div><span class="micro">A LITTLE PLAN</span><h3>Make a plan together.</h3><p>Nothing formal. Just a reason to put something on the calendar.</p></div><span aria-hidden="true" class="plan-doodle">✳</span></div><div class="plan-fields"><label>What sounds good?<input id="plan-activity" class="field" maxlength="140" placeholder="e.g. Take a walk with the kids"></label><label>When?<input id="plan-date" class="field" type="date"></label><label>About what time? <span class="subtle">(optional)</span><input id="plan-time" class="field" type="time"></label><label>Who are you inviting? <span class="subtle">(optional)</span><input id="plan-people" class="field" maxlength="70" placeholder="e.g. Mom, Dad & the kids"></label></div><div class="plan-actions"><button type="button" id="save-plan" class="btn soft">Save this plan</button><button type="button" id="send-plan" class="btn light">Invite someone ↗</button><button type="button" id="use-plan" class="btn light">Use this as my activity</button></div><p class="caption" id="plan-status" role="status"></p><div id="saved-plan" class="saved-plan hide"></div><p class="caption">Your plan stays in this browser. Use the invite button to send the details to someone.</p></div></section><hr class="divider">
-<section class="wrap section" id="how"><span class="micro">HOW IT WORKS</span><h2 class="section-title">It starts with<br>something simple.</h2><p class="section-intro">You don't need a big plan. Choose something to do with someone you care about, then come back and make a receipt for the memory. You can keep it for yourself or send it to family and friends.</p><div class="steps" style="margin-top:32px"><div class="step"><b>01</b>Get invited<p>Someone sends you a friendly invitation.</p></div><div class="step"><b>02</b>Choose<p>Choose an idea, add your own, or plan ahead.</p></div><div class="step"><b>03</b>Do<p>Head out and enjoy it. Your receipt can wait.</p></div><div class="step"><b>04</b>Record<p>Jot down what you did afterward.</p></div><div class="step"><b>05</b>Share<p>Keep the receipt or share it.</p></div></div></section><hr class="divider">
-<section class="wrap section" id="activities"><span class="micro">PICK SOMETHING TO DO</span><h2 class="section-title">What would you like to do?</h2><p class="section-intro">Pick one or a few, or tell us what you did in your own words. A walk around the block counts just as much as a whole afternoon out.</p><div class="mood-panel"><div><span class="micro">NEED AN IDEA?</span><h3>What are you in the mood for?</h3><p>Sometimes it helps to have somewhere to start.</p></div><div class="mood-controls"><button type="button" class="mood-btn" data-mood="home">Something cozy</button><button type="button" class="mood-btn" data-mood="outside">Get outside</button><button type="button" class="mood-btn" data-mood="useful">Do something useful</button><button type="button" class="mood-btn" data-mood="surprise">Surprise me</button></div><div id="mood-result" class="mood-result hide" aria-live="polite"><div><span class="micro">A LITTLE SUGGESTION</span><p id="mood-text"></p></div><button class="btn light" type="button" id="mood-add">Add this idea +</button></div></div><div class="grid3" id="activity-grid" style="margin-top:26px"></div><div class="custom-panel" id="custom-panel"><div class="custom-top"><div><span class="micro">OR MAKE IT YOUR OWN</span><h3>Did something else?</h3><p>Tell us in your own words. We'll help organize it for your receipt.</p></div><span class="custom-spark" aria-hidden="true">✳</span></div><div class="custom-controls"><label for="custom-activity" class="sr-only">Describe your activity</label><input id="custom-activity" class="field" type="text" maxlength="140" placeholder="e.g. Baked cookies with my sister for an hour"><button type="button" class="btn light mic-button" id="voice-input" aria-label="Speak an activity" title="Use your microphone">🎙 <span>Speak</span></button></div><p class="caption" id="voice-status" aria-live="polite">You can type or use your microphone. Voice input works in supported browsers.</p><div id="smart-preview" class="smart-preview hide"><div class="smart-head"><span>Here's what we understood</span><span class="tag" id="activity-category">YOUR ACTIVITY</span></div><div class="smart-fields"><label>Activity name<input class="field" id="parsed-name" maxlength="140"></label><label>Time (minutes, optional)<input class="field" id="parsed-minutes" type="number" min="1" max="1440" placeholder="Not sure? Skip it"></label></div><p id="parse-hint" class="caption"></p><button type="button" class="btn soft" id="add-custom">Add to my day +</button></div><p id="custom-error" class="caption" role="alert"></p></div><div class="chosen" id="chosen-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Your activities</b><span class="caption" id="selected-count">0 selected</span></div><div id="chosen-entries" class="caption" style="padding-top:8px">Choose an activity above, or add your own.</div></div><div class="gentle-pause"><span aria-hidden="true">♡</span><div><strong>Have fun! Your receipt can wait.</strong><p>Go do your thing. Come back whenever you're ready to remember it.</p></div></div><div class="actions"><a href="#record" class="btn soft" style="text-decoration:none">I've done it — make my receipt →</a><button type="button" class="btn light" id="invite-selected">Invite someone to join me ↗</button></div><p class="caption" id="invite-status" role="status"></p></section><hr class="divider">
-<section class="wrap section" id="record"><span class="micro">REMEMBER YOUR DAY</span><h2 class="section-title">How did your day go?</h2><div class="two-col"><div><div class="box"><h3 class="subhead">Just a few details</h3><p class="caption">You can always skip the photo, time, or memory. This part should be easy.</p><label class="form-label" for="family">Name on your receipt</label><input id="family" class="field" maxlength="50" placeholder="e.g., The Chen Family"><label class="form-label" for="receipt-date">Date</label><input id="receipt-date" type="date" class="field"><label class="form-label" for="moment">A moment you want to remember <span style="font-weight:400;color:#888">(optional)</span></label><textarea id="moment" rows="3" class="field" maxlength="180" placeholder="e.g., We made dinner together for the first time in ages."></textarea><label class="form-label">Add a photo <span style="font-weight:400;color:#888">(optional)</span></label><label class="upload"><input id="photo" type="file" accept="image/*"><b>Add a photo, if you like</b><div class="caption">Optional. Your photo stays in this browser; nothing is uploaded to a server.</div><img id="photo-preview" class="preview-img hide" alt="Selected photo preview"></label><div class="actions"><button id="generate" class="btn soft" type="button">Make my receipt</button></div><p id="form-error" class="caption" role="alert"></p></div></div><div><div class="receipt" id="live-receipt"><div class="rbrand">THE $0 RECEIPT</div><div class="rsub">A LITTLE MEMORY FROM TODAY</div><div class="dash"></div><div class="rline small"><span id="r-date">YOUR DAY</span><span>A DAY TO REMEMBER</span></div><div class="dash"></div><div id="r-activities"><div class="rline"><span>Your day starts here</span><span>—</span></div></div><img id="receipt-photo" alt="Your receipt memory"><div class="dash"></div><div class="rline"><b>TIME WELL SPENT</b><b id="r-minutes">—</b></div><div class="rtotal"><span>YOU SPENT</span><strong>$0.00</strong></div><div class="dash"></div><p id="r-moment" class="rfoot"></p><p id="r-family" class="rfoot">One little thing worth remembering.</p><p class="rfoot">THANKS FOR SPENDING THIS TIME TOGETHER.</p><p class="r-explain">$0 is symbolic — it describes the moment, not your total spending today.</p></div><div class="sharebar"><button id="save-png" type="button" class="btn light">Download receipt PNG</button><button id="share" type="button" class="btn light">Share with family ↗</button><button id="copy" type="button" class="btn light">Copy story</button></div><p class="caption">Save the receipt as an image, or share it if your device supports sharing. The $0 total is symbolic, not a claim that the day cost nothing.</p></div></div></section>
-<section class="wrap section" id="wall"><span class="micro">A LITTLE SOMETHING TO SHARE</span><h2 class="section-title">See what other days could look like.</h2><p class="section-intro">Need a little inspiration? You can add your receipt to this demo wall, or keep your memory to yourself. It's completely up to you.</p><div class="wall-summary"><div><span class="micro">SHARED ON THIS DEVICE</span><strong id="wall-count">0</strong><span>receipts</span></div><div><span class="micro">TIME RECORDED</span><strong id="wall-time">0</strong><span>minutes</span></div></div><div class="wall-actions"><button id="post-wall" class="btn soft" type="button">Add my receipt to the wall</button><button id="export-wall" class="btn light" type="button">Export demo wall (JSON)</button><span id="wall-status" class="caption" role="status"></span></div><div id="wall-grid" class="wall-grid" aria-live="polite"></div><p class="caption" style="margin-top:16px"><b>Classroom demo:</b> This wall saves shared receipts in this browser only. It doesn't yet sync between phones or collect participants' photos on a server. To show real submissions across devices, we'll need to connect a database later.</p></section><hr class="divider">
-<section class="result" id="result"><div class="wrap section"><span class="micro">TELL US HOW IT WENT</span><h2 class="section-title">Can we ask you a few things?</h2><p class="section-intro">We're students testing this idea, and we'd love to know what your day actually looked like. It's completely fine if you still shopped.</p><div class="two-col" style="margin-top:24px"><div class="box" id="reflection"><h3 class="subhead">A few quick questions</h3><p class="caption">Your answers stay on this device unless you choose to download them.</p><div class="survey-fields"><div><p class="survey-q">Before today, were you planning to shop?</p><div class="survey-opt"><label><input type="radio" name="planned" value="Yes"> Yes</label><label><input type="radio" name="planned" value="No"> No</label><label><input type="radio" name="planned" value="Not sure"> Not sure</label></div></div><div><p class="survey-q">Did these activities replace any shopping you had planned?</p><div class="survey-opt"><label><input type="radio" name="replaced" value="Yes"> Yes</label><label><input type="radio" name="replaced" value="Partly"> Partly</label><label><input type="radio" name="replaced" value="No"> No</label></div></div><div><p class="survey-q">Did you still shop today?</p><div class="survey-opt"><label><input type="radio" name="shopped" value="Yes"> Yes</label><label><input type="radio" name="shopped" value="No"> No</label></div></div><div><p class="survey-q">Would you do an activity like this again?</p><div class="survey-opt"><label><input type="radio" name="again" value="Yes"> Yes</label><label><input type="radio" name="again" value="Maybe"> Maybe</label><label><input type="radio" name="again" value="Probably not"> Probably not</label></div></div><div><p class="survey-q">Would you do this again next year?</p><div class="survey-opt"><label><input type="radio" name="repeat" value="Yes"> Yes</label><label><input type="radio" name="repeat" value="Maybe"> Maybe</label><label><input type="radio" name="repeat" value="No"> No</label></div></div><label class="form-label" for="feedback">What did you enjoy? What felt like extra work? (optional)</label><textarea class="field" rows="3" id="feedback" placeholder="We'd love to hear what really happened."></textarea></div><button class="btn" id="export-survey" style="margin-top:16px">Download test response CSV</button></div><div><div class="box"><span class="tag">IF YOU FEEL LIKE SHARING</span><h3 style="font-size:27px;letter-spacing:-1px">Show someone your day.</h3><p class="section-intro" style="font-size:14px">You could send it to your family group chat or a friend you haven't seen in a while. Maybe they'll have an idea for what to do next weekend.</p><button class="btn light" id="copy-invite">Copy invitation message</button><div class="dash"></div><h3 class="subhead">What we’re curious about</h3><p style="font-size:14px;line-height:1.7">Did having another plan change how much time you spent browsing or shopping?</p><p class="caption">For our class research, we compare what people planned to do with what they actually did.</p></div></div></div></div></section>
-<section class="wrap section"><div class="test-note"><b>PROTOTYPE NOTE</b> — This is a working front-end prototype for The $0 Receipt experiment, not a live multi-family platform. Saved plans and the classroom demo wall are local to this browser. Activity logging, photo preview, receipt creation, and downloads work in your browser. The optional demo wall is saved locally on this browser; it is not a real-time shared wall between devices. Voice dictation depends on browser support and permission.</div></section></main><footer class="footer"><div class="wrap">THE $0 RECEIPT · BLACK FRIDAY REIMAGINED <span style="float:right">Made for a student design research project</span></div></footer>
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(120% 80% at 20% 10%,#3a2a12 0%,#120d07 45%,#000 100%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.75) 72%,#000 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px) clamp(40px,8vh,90px)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(46px,9vw,118px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:18px 0 18px;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:clamp(17px,2vw,20px);max-width:34ch;margin:0 0 26px;color:#ececec;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-note{margin-top:14px}
+
+/* App column */
+.app{max-width:520px;margin:0 auto;padding:56px 16px 0}
+.app-head h2{font-size:clamp(34px,7vw,44px);line-height:1;letter-spacing:-.04em;font-weight:900;margin:0 0 8px}
+.app-head p{color:var(--muted);margin:0 0 22px}
+.progress{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.progress li{font-size:12px;font-weight:700;color:var(--muted)}
+.progress li::before{content:'';display:block;height:4px;border-radius:4px;background:var(--line);margin-bottom:8px}
+.progress li.done{color:#fff}
+.progress li.done::before{background:#fff}
+.progress li[aria-current="step"]{color:var(--accent)}
+.progress li[aria-current="step"]::before{background:var(--accent)}
+.step h3{font-size:28px;letter-spacing:-.03em;line-height:1.1;font-weight:800;margin:0 0 6px}
+.step .hint{color:var(--muted);margin:0 0 20px;font-size:15px}
+.label{display:block;font-size:13px;font-weight:700;margin:20px 0 8px;color:#ddd}
+.label .opt{font-weight:500;color:var(--muted)}
+.field{width:100%;min-height:48px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:#fff;font-size:16px}
+.field::placeholder{color:#8c8c8c}
+.field:focus{border-color:#777;outline:none}
+textarea.field{resize:vertical;min-height:90px}
+input[type=date].field{color-scheme:dark}
+
+/* Moods */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.chip.active,.chip:hover{border-color:#fff}
+.suggest{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.suggest p{margin:0;font-weight:600}
+
+/* Activities */
+.acts{display:grid;gap:10px;margin-top:20px}
+.act{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;min-height:72px;border-radius:var(--radius);border:1.5px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s}
+.act:hover{border-color:#555}
+.act[aria-pressed="true"]{border-color:var(--accent);background:#1a1606}
+.act .ico{flex:0 0 44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:20px}
+.act .txt{flex:1;min-width:0}
+.act strong{display:block;font-size:16px;letter-spacing:-.2px}
+.act small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.act .mark{flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid #555;display:grid;place-items:center;font-weight:800}
+.act[aria-pressed="true"] .mark{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.custom{margin-top:22px;padding:18px;border-radius:var(--radius);background:var(--surface);border:1.5px dashed #3a3a3a}
+.custom-row{display:flex;gap:8px}
+.custom-row .field{flex:1;min-width:0}
+.icon-btn{flex:0 0 48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);display:grid;place-items:center;font-size:18px}
+.icon-btn.listening{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,216,77,.25)}
+.icon-btn[disabled]{opacity:.4;cursor:not-allowed}
+.parsed{margin-top:14px;display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:end}
+.parsed .label{margin-top:0}
+.small{font-size:13px;color:var(--muted);margin:8px 0 0}
+.msg{font-size:14px;margin:10px 0 0;min-height:1em}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--warn)}
+
+.chosen{margin-top:22px;border-top:1px solid var(--line)}
+.chosen-row{display:grid;grid-template-columns:minmax(0,1fr) 104px 44px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.chosen-row b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.chosen-row .field{min-height:44px;padding:8px 10px;font-size:15px}
+.remove{width:44px;height:44px;border-radius:12px;border:0;background:var(--surface-2);font-size:20px}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+
+/* Photo */
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:3/4;width:100%;border-radius:24px;border:1.5px dashed #444;background:var(--surface);overflow:hidden;cursor:pointer;text-align:center;padding:20px}
+.drop:hover{border-color:#777}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .big{font-size:42px;line-height:1}
+.drop strong{font-size:18px}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo-tools{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* Receipt */
+.receipt{position:relative;background:var(--paper);color:var(--paper-ink);padding:28px 24px 22px;border-radius:4px;font-family:var(--font);box-shadow:0 24px 60px rgba(255,216,77,.08)}
+.receipt::before,.receipt::after{content:'';position:absolute;left:0;right:0;height:10px;background:linear-gradient(135deg,transparent 33%,#fff 33%,#fff 67%,transparent 67%) 0 0/14px 14px}
+.receipt::before{top:-9px;transform:rotate(180deg)}
+.receipt::after{bottom:-9px}
+.r-brand{text-align:center;font-weight:900;font-size:24px;letter-spacing:-1px}
+.r-sub{text-align:center;font-size:10px;letter-spacing:1.4px;font-weight:600;margin:4px 0 14px;color:#444}
+.dash{border-top:1.5px dashed #9a9a9a;margin:12px 0}
+.r-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.7}
+.r-line span:first-child{min-width:0;overflow-wrap:anywhere}
+.r-line.small{font-size:11px;color:#555;letter-spacing:.4px}
+.r-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin:12px 0 4px}
+.r-total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:16px}
+.r-total strong{font-size:40px;letter-spacing:-2px}
+.r-foot{text-align:center;font-size:11px;line-height:1.7;color:#444;margin:4px 0}
+.r-name{font-weight:800;color:#111;font-size:13px}
+.r-explain{text-align:center;font-size:10px;color:#666;margin-top:10px}
+
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 6px}
+.tools .btn{padding:10px 8px;font-size:13px}
+
+/* Visibility choice */
+.choice{border:0;margin:26px 0 0;padding:0}
+.choice legend{font-weight:800;font-size:18px;letter-spacing:-.3px;margin-bottom:12px}
+.opt-card{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--radius);border:1.5px solid var(--line);background:var(--surface);margin-bottom:10px;cursor:pointer}
+.opt-card:has(input:checked){border-color:var(--accent);background:#1a1606}
+.opt-card input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent);flex:0 0 22px}
+.opt-card strong{display:block}
+.opt-card small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#ddd;margin:12px 2px 0;cursor:pointer}
+.check input{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:var(--accent)}
+details.survey{margin-top:18px;border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--line)}
+details.survey summary{list-style:none;cursor:pointer;padding:16px;min-height:48px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+details.survey summary::-webkit-details-marker{display:none}
+details.survey summary::after{content:'+';font-size:20px;line-height:1}
+details.survey[open] summary::after{content:'–'}
+.survey-body{padding:0 16px 16px}
+.q{margin:14px 0 8px;font-size:14px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);font-size:14px;font-weight:600}
+.seg input:checked+span{background:#fff;color:#000;border-color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.notice{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:14px;color:#ddd}
+.done-panel{margin-top:22px;padding:22px;border-radius:var(--radius);background:#11200f;border:1.5px solid #2f5a2c;text-align:center}
+.done-panel h4{margin:0 0 6px;font-size:22px;letter-spacing:-.3px}
+.done-panel p{margin:0 0 16px;color:#cfe9cf}
+
+/* Sticky action bar */
+.actionbar{position:sticky;bottom:0;z-index:4;margin:30px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,0),#000 30%);display:flex;gap:10px}
+.actionbar .btn{flex:1}
+.actionbar .btn.dark{flex:0 0 auto;min-width:96px}
+
+/* Footer */
+.foot{max-width:520px;margin:70px auto 0;padding:26px 16px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot p{margin:6px 0}
+.foot a{color:#fff}
+
+/* Plan dialog */
+dialog{width:min(520px,calc(100% - 24px));border:1.5px solid var(--line);border-radius:24px;background:var(--surface);color:#fff;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dlg-head h3{margin:0;font-size:24px;letter-spacing:-.4px}
+.dlg-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.dlg-grid .wide{grid-column:1/-1}
+.dlg-actions{display:grid;gap:8px;margin-top:18px}
+.saved{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:14px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;background:#fff;color:#000;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;z-index:50;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (min-width:900px){
+  .app{padding-top:90px}
+}
+@media (max-width:420px){
+  .topnav a.hide-sm{display:none}
+  .tools{grid-template-columns:1fr 1fr}
+  .tools .btn:last-child{grid-column:1/-1}
+  .dlg-grid{grid-template-columns:1fr}
+  .parsed{grid-template-columns:1fr 96px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="The $0 Receipt, home">THE <span>$0</span> RECEIPT</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="gallery.html">Gallery</a>
+    <a href="#app" class="hide-sm">Make yours</a>
+  </nav>
+</header>
+
+<section class="hero" id="top" aria-label="Introduction">
+  <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true">
+    <source src="assets/hero-4k.mp4" type="video/mp4" media="(min-width: 1024px)">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <span class="eyebrow">An invitation for Black Friday</span>
+    <h1>Spend the day. <em>Not the money.</em></h1>
+    <p class="lead">Pick a few moments with people you love, snap a photo, and get a $0 receipt of your day.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#app">Make your $0 Receipt</a>
+      <a class="btn ghost" href="gallery.html">See the gallery</a>
+    </div>
+    <div class="hero-note"><button type="button" class="linkbtn" id="open-plan">Planning ahead? Invite someone →</button></div>
+  </div>
+</section>
+
+<main class="app" id="app">
+  <div class="app-head">
+    <h2>Your $0 Receipt</h2>
+    <p>Three quick steps. Do the fun part first, the receipt can wait.</p>
+    <ol class="progress" aria-label="Progress">
+      <li id="p1" aria-current="step">1 · Moments</li>
+      <li id="p2">2 · Photo</li>
+      <li id="p3">3 · Receipt</li>
+    </ol>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step" id="step-1" aria-labelledby="s1-title">
+    <h3 id="s1-title">Pick your moments</h3>
+    <p class="hint">What did you do today, or what are you up for? A walk around the block counts.</p>
+
+    <div class="chips" role="group" aria-label="Need an idea?">
+      <button type="button" class="chip" data-mood="home">Something cozy</button>
+      <button type="button" class="chip" data-mood="outside">Get outside</button>
+      <button type="button" class="chip" data-mood="useful">Do something useful</button>
+      <button type="button" class="chip" data-mood="surprise">Surprise me</button>
+    </div>
+    <div class="suggest" id="mood-result" hidden aria-live="polite">
+      <p id="mood-text"></p>
+      <button type="button" class="btn dark" id="mood-add">Add +</button>
+    </div>
+
+    <div class="acts" id="activity-grid"></div>
+
+    <div class="custom">
+      <label class="label" for="custom-activity" style="margin-top:0">Did something else? <span class="opt">(type or speak it)</span></label>
+      <div class="custom-row">
+        <input id="custom-activity" class="field" type="text" maxlength="140" placeholder="e.g. Baked cookies with my sister for an hour">
+        <button type="button" class="icon-btn" id="voice-input" aria-label="Speak your activity">🎙</button>
+      </div>
+      <div id="smart-preview" hidden>
+        <div class="parsed">
+          <div><label class="label" for="parsed-name">Moment</label><input class="field" id="parsed-name" maxlength="140"></div>
+          <div><label class="label" for="parsed-minutes">Minutes</label><input class="field" id="parsed-minutes" type="number" min="1" max="1440" inputmode="numeric" placeholder="—"></div>
+        </div>
+        <button type="button" class="btn dark full" id="add-custom" style="margin-top:10px">Add to my day +</button>
+      </div>
+      <p class="msg" id="custom-msg" aria-live="polite"></p>
+    </div>
+
+    <div class="chosen" aria-live="polite">
+      <p class="label" style="display:flex;justify-content:space-between"><span>Your day</span><span class="opt" id="selected-count">0 moments</span></p>
+      <div id="chosen-entries"><p class="empty">Nothing yet. Pick a moment above.</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step-2" aria-labelledby="s2-title" hidden>
+    <h3 id="s2-title">Add a photo and a note</h3>
+    <p class="hint">One photo of the moment. Real, not perfect. Everything here is optional.</p>
+    <label class="drop" id="drop">
+      <input id="photo" type="file" accept="image/*" aria-label="Add a photo">
+      <span class="big" aria-hidden="true">📷</span>
+      <strong>Add a photo</strong>
+      <span class="small">Tap to take one or choose from your phone</span>
+      <img id="photo-preview" alt="Your photo" hidden>
+    </label>
+    <div class="photo-tools"><button type="button" class="linkbtn" id="remove-photo" hidden>Remove photo</button></div>
+    <p class="msg err" id="photo-msg" aria-live="polite"></p>
+
+    <label class="label" for="family">Name on your receipt <span class="opt">(optional)</span></label>
+    <input id="family" class="field" maxlength="50" placeholder="e.g. The Chen Family" autocomplete="off">
+    <label class="label" for="receipt-date">Date</label>
+    <input id="receipt-date" type="date" class="field">
+    <label class="label" for="moment">A moment you want to remember <span class="opt">(optional)</span></label>
+    <textarea id="moment" rows="3" class="field" maxlength="180" placeholder="e.g. We made dinner together for the first time in ages."></textarea>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step-3" aria-labelledby="s3-title" hidden>
+    <h3 id="s3-title">Your receipt</h3>
+    <p class="hint">Here's your day. Keep it, share it, or post it to the gallery.</p>
+
+    <div class="receipt" id="live-receipt" aria-label="Your $0 receipt">
+      <div class="r-brand">THE $0 RECEIPT</div>
+      <div class="r-sub">A LITTLE MEMORY FROM TODAY</div>
+      <div class="dash"></div>
+      <div class="r-line small"><span id="r-date">YOUR DAY</span><span>A DAY TO REMEMBER</span></div>
+      <div class="dash"></div>
+      <div id="r-activities"></div>
+      <img id="receipt-photo" class="r-photo" alt="Photo of the day" hidden>
+      <div class="dash"></div>
+      <div class="r-line"><b>TIME WELL SPENT</b><b id="r-minutes">—</b></div>
+      <div class="r-total"><span>YOU SPENT</span><strong>$0.00</strong></div>
+      <div class="dash"></div>
+      <p class="r-foot" id="r-moment"></p>
+      <p class="r-foot r-name" id="r-family"></p>
+      <p class="r-foot">THANKS FOR SPENDING THIS TIME TOGETHER.</p>
+      <p class="r-explain">$0 is symbolic. It describes the moment, not your total spending today.</p>
+    </div>
+
+    <div class="tools">
+      <button id="save-png" type="button" class="btn dark">Download</button>
+      <button id="share" type="button" class="btn dark">Share</button>
+      <button id="copy" type="button" class="btn dark">Copy story</button>
+    </div>
+
+    <fieldset class="choice">
+      <legend>What do you want to do with it?</legend>
+      <label class="opt-card">
+        <input type="radio" name="visibility" value="public" checked>
+        <span><strong>Share it on the public gallery</strong><small>Your receipt, note and photo appear in the gallery for anyone to see.</small></span>
+      </label>
+      <label class="opt-card">
+        <input type="radio" name="visibility" value="private">
+        <span><strong>Keep it just for me</strong><small>Nothing is uploaded. Download or share it yourself.</small></span>
+      </label>
+    </fieldset>
+
+    <label class="check" id="consent-wrap"><input type="checkbox" id="consent"><span>I agree my receipt, note and photo will be visible on the public gallery, and I have permission from anyone in the photo.</span></label>
+    <label class="check" id="research-wrap" hidden><input type="checkbox" id="research"><span>Send my answers anonymously to the student research team (no photo, no name, no note).</span></label>
+
+    <details class="survey">
+      <summary>Help our research · 4 quick questions (optional)</summary>
+      <div class="survey-body">
+        <p class="q" id="q1">Before today, were you planning to shop?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q1">
+          <label><input type="radio" name="planned" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="planned" value="No"><span>No</span></label>
+          <label><input type="radio" name="planned" value="Not sure"><span>Not sure</span></label>
+        </div>
+        <p class="q" id="q2">Did these moments replace any shopping you had planned?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q2">
+          <label><input type="radio" name="replaced" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="replaced" value="Partly"><span>Partly</span></label>
+          <label><input type="radio" name="replaced" value="No"><span>No</span></label>
+        </div>
+        <p class="q" id="q3">Did you still shop today?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q3">
+          <label><input type="radio" name="shopped" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="shopped" value="No"><span>No</span></label>
+        </div>
+        <p class="q" id="q4">Would you do this again, next year too?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q4">
+          <label><input type="radio" name="again" value="Yes"><span>Yes</span></label>
+          <label><input type="radio" name="again" value="Maybe"><span>Maybe</span></label>
+          <label><input type="radio" name="again" value="No"><span>No</span></label>
+        </div>
+        <label class="label" for="feedback">What did you enjoy? What felt like extra work? <span class="opt">(optional)</span></label>
+        <textarea class="field" rows="3" id="feedback" maxlength="400" placeholder="It's completely fine if you still shopped."></textarea>
+      </div>
+    </details>
+
+    <p class="notice" id="not-connected" hidden>The gallery isn't connected yet. You can still download or share your receipt.</p>
+    <p class="msg" id="submit-msg" aria-live="polite"></p>
+
+    <div class="done-panel" id="done-panel" hidden>
+      <h4 id="done-title">You're on the gallery ♡</h4>
+      <p id="done-text">Thanks for spending the day this way.</p>
+      <a class="btn primary" href="gallery.html">See the gallery</a>
+    </div>
+  </section>
+
+  <div class="actionbar">
+    <button type="button" class="btn dark" id="back" hidden>Back</button>
+    <button type="button" class="btn primary" id="next">Next: add a photo</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Your photo is only uploaded if you choose to post on the public gallery. You can ask us to remove it anytime.</p>
+  <p>The $0 Receipt · Black Friday reimagined · A student design research project at The New School.</p>
+  <p>Background video: Pexels.</p>
+</footer>
+
+<dialog id="plan-dialog" aria-labelledby="plan-title">
+  <div class="dlg-head">
+    <div><p class="small" style="margin:0">A little plan</p><h3 id="plan-title">Invite someone along</h3></div>
+    <button type="button" class="remove" id="close-plan" aria-label="Close">×</button>
+  </div>
+  <div class="dlg-grid">
+    <div class="wide"><label class="label" for="plan-activity">What sounds good?</label><input id="plan-activity" class="field" maxlength="140" placeholder="e.g. Take a walk with the kids"></div>
+    <div><label class="label" for="plan-date">When?</label><input id="plan-date" class="field" type="date"></div>
+    <div><label class="label" for="plan-time">Time <span class="opt">(optional)</span></label><input id="plan-time" class="field" type="time" style="color-scheme:dark"></div>
+    <div class="wide"><label class="label" for="plan-people">Who's coming? <span class="opt">(optional)</span></label><input id="plan-people" class="field" maxlength="70" placeholder="e.g. Mom, Dad & the kids"></div>
+  </div>
+  <div class="dlg-actions">
+    <button type="button" id="send-plan" class="btn primary">Send the invite ↗</button>
+    <button type="button" id="use-plan" class="btn dark">Add it to my day</button>
+    <button type="button" id="save-plan" class="btn dark">Save for later</button>
+  </div>
+  <p class="msg" id="plan-status" aria-live="polite"></p>
+  <div id="saved-plan" class="saved" hidden></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-/* The $0 Receipt — warm edition / functional prototype v2
-   No external dependencies. Participant responses stay on this device.
-*/
+/* The $0 Receipt — high-fidelity prototype
+   Photos and receipts are only uploaded when the visitor chooses the public gallery. */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Supabase ---------- */
+const CFG = window.ZR_CONFIG || {};
+const SB_READY = !!(window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY &&
+  !/^YOUR_/.test(CFG.SUPABASE_URL) && !/^YOUR_/.test(CFG.SUPABASE_ANON_KEY));
+const sb = SB_READY ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+
+/* ---------- Hero video ---------- */
+(function(){
+  const v=$('hero-video');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){v.removeAttribute('autoplay');v.pause()}
+  v.addEventListener('error',()=>v.hidden=true,true);
+  v.querySelector('source:last-of-type').addEventListener('error',()=>{if(!v.getAttribute('poster'))v.hidden=true});
+})();
+
+/* ---------- Activities ---------- */
 const ACTIVITIES=[
-{id:'walk',title:'Take a walk together',description:'Walk the dog, explore a park, or just catch up outside.',badge:'01 / OUTSIDE'},
-{id:'cook',title:'Cook something together',description:'Make a meal, share a recipe, and slow down for a bit.',badge:'02 / FAMILY'},
-{id:'repair',title:'Fix something you already have',description:'Sew on a button, fix a loose handle, or tidy something up.',badge:'03 / REPAIR'},
-{id:'pass',title:'Pass something along',description:'Give an old favorite to someone who could use it. Add a little note about its story.',badge:'04 / STORY TAG'},
-{id:'unplug',title:'Put the phones away for a bit',description:'Play a game, look through old photos, or just have a proper chat.',badge:'05 / CONNECTION'},
-{id:'kind',title:'Help someone out',description:'Check in on a neighbor, lend a hand, or do a small favor.',badge:'06 / COMMUNITY'}];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const selected=new Map();let photoData=null, generated=false, customSerial=0, recognizing=false;
+ {id:'walk',icon:'🚶',title:'Take a walk together',description:'Walk the dog, explore a park, or just catch up outside.'},
+ {id:'cook',icon:'🍲',title:'Cook something together',description:'Make a meal, share a recipe, slow down for a bit.'},
+ {id:'repair',icon:'🧵',title:'Fix something you already have',description:'Sew on a button, fix a loose handle, tidy something up.'},
+ {id:'pass',icon:'🎁',title:'Pass something along',description:'Give an old favorite to someone who could use it, with a note about its story.'},
+ {id:'unplug',icon:'🎲',title:'Put the phones away',description:'Play a game, look through old photos, have a proper chat.'},
+ {id:'kind',icon:'🤝',title:'Help someone out',description:'Check in on a neighbor, lend a hand, do a small favor.'}];
+const selected=new Map();
+let photo={blob:null,dataUrl:null},customSerial=0,recognizing=false,step=1,submitted=false;
 const getActivity=id=>ACTIVITIES.find(a=>a.id===id)||{title:'Something meaningful'};
-const validMinutes=n=>Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=1440;
-function minutesLabel(n){return validMinutes(n)?(Number(n)>=60?`${Math.floor(n/60)}h${Number(n)%60?' '+Number(n)%60+'m':''}`:`${n} min`):'—'}
-function formatTotal(){const mins=[...selected.values()].filter(o=>validMinutes(o.minutes)).reduce((s,o)=>s+Number(o.minutes),0);return mins?minutesLabel(mins):'Not tracked'}
-function dateString(){const d=$('receipt-date').value;if(!d)return 'YOUR DAY';const dt=new Date(d+'T12:00:00');return Number.isNaN(dt.getTime())?'YOUR DAY':dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase()}
-function entries(){return [...selected.values()]}
-function renderGrid(){ $('activity-grid').innerHTML=ACTIVITIES.map(a=>`<button type="button" class="activity-card ${selected.has(a.id)?'active':''}" data-id="${a.id}" aria-pressed="${selected.has(a.id)}"><div class="act-head"><span class="act-id">${a.badge}</span><span class="tick">${selected.has(a.id)?'✓':'+'}</span></div><strong>${esc(a.title)}</strong><p>${esc(a.description)}</p></button>`).join('');document.querySelectorAll('.activity-card').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.id;if(selected.has(id))selected.delete(id);else selected.set(id,{id,title:getActivity(id).title,minutes:null,custom:false});renderGrid();renderChosen();updateReceipt()}))}
-function renderChosen(){ $('selected-count').textContent=`${selected.size} selected`;$('chosen-entries').innerHTML=selected.size?entries().map(a=>`<div class="entry"><b>${esc(a.title)}</b><label><span class="sr-only">Minutes for ${esc(a.title)}</span><input class="field mins" type="number" min="1" max="1440" step="1" data-id="${esc(a.id)}" value="${validMinutes(a.minutes)?a.minutes:''}" placeholder="Minutes (optional)" aria-label="Minutes for ${esc(a.title)}"></label><button class="remove" type="button" data-remove="${esc(a.id)}" aria-label="Remove ${esc(a.title)}">×</button></div>`).join(''):'Choose an activity above, or add your own.';document.querySelectorAll('.mins').forEach(el=>el.addEventListener('input',()=>{const a=selected.get(el.dataset.id);if(!a)return;a.minutes=el.value.trim()===''?null:Number(el.value);el.setCustomValidity(el.value&&!validMinutes(a.minutes)?'Enter 1 to 1440 minutes, or leave blank.':'');updateReceipt()}));document.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{selected.delete(el.dataset.remove);renderGrid();renderChosen();updateReceipt()}))}
-function parseTime(s){const t=s.toLowerCase().replace(/[–—]/g,'-');let m=t.match(/(?:for\s+)?(\d{1,2})\s*(?:hours?|hrs?|hr|h)\s*(?:and\s*)?(\d{1,2})\s*(?:minutes?|mins?|min|m)\b/);if(m)return +m[1]*60+(+m[2]);m=t.match(/\b(?:for\s+)?(\d{1,2})\s*(?:and\s+a\s+half|\.5)\s*(?:hours?|hrs?|hr)\b/);if(m)return +m[1]*60+30;m=t.match(/\b(?:for\s+)?half\s+(?:an?\s+)?hour\b/);if(m)return 30;m=t.match(/\b(?:for\s+)?(?:an?|one)\s+hours?\b/);if(m)return 60;m=t.match(/\b(?:for\s+)?(?:an?|one)\s+minutes?\b/);if(m)return 1;m=t.match(/\b(?:for\s+)?(\d{1,3}(?:\.5)?)\s*(?:hours?|hrs?|hr|h)\b/);if(m)return Math.round(Number(m[1])*60);m=t.match(/\b(?:for\s+)?(\d{1,4})\s*(?:minutes?|mins?|min|m)\b/);if(m)return +m[1];m=t.match(/\b(?:for\s+)?(?:two|three|four|five)\s+hours?\b/);if(m)return ({two:120,three:180,four:240,five:300})[m[0].match(/two|three|four|five/)[0]];return null}
-function activityCategory(t){const s=t.toLowerCase();if(/walk|hike|park|dog|outside|bike|cycle|run|garden/.test(s))return 'OUTSIDE';if(/cook|bake|dinner|lunch|breakfast|meal|recipe|cookies/.test(s))return 'FAMILY & FOOD';if(/repair|fix|sew|mend|clean|organize|tidy/.test(s))return 'REPAIR & CARE';if(/donat|give away|pass on|swap|hand down|clothes/.test(s))return 'PASS IT ON';if(/game|chat|talk|movie|phone|photo|read|play|board/.test(s))return 'TOGETHER';if(/volunteer|neighbor|help|community/.test(s))return 'COMMUNITY';return 'YOUR OWN IDEA'}
+const validMinutes=n=>n!==null&&n!==''&&Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=1440;
+function minutesLabel(n){if(!validMinutes(n))return '—';n=Number(n);return n>=60?`${Math.floor(n/60)}h${n%60?' '+n%60+'m':''}`:`${n} min`}
+const entries=()=>[...selected.values()];
+const totalMinutes=()=>entries().filter(o=>validMinutes(o.minutes)).reduce((s,o)=>s+Number(o.minutes),0);
+const formatTotal=()=>{const m=totalMinutes();return m?minutesLabel(m):'Not tracked'};
+function dateString(){const d=$('receipt-date').value;if(!d)return 'YOUR DAY';const dt=new Date(d+'T12:00:00');return isNaN(dt)?'YOUR DAY':dt.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase()}
+
+function renderGrid(){
+  $('activity-grid').innerHTML=ACTIVITIES.map(a=>`<button type="button" class="act" data-id="${a.id}" aria-pressed="${selected.has(a.id)}"><span class="ico" aria-hidden="true">${a.icon}</span><span class="txt"><strong>${esc(a.title)}</strong><small>${esc(a.description)}</small></span><span class="mark" aria-hidden="true">${selected.has(a.id)?'✓':'+'}</span></button>`).join('');
+  document.querySelectorAll('.act').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.id;if(selected.has(id))selected.delete(id);else selected.set(id,{id,title:getActivity(id).title,minutes:null,custom:false});renderAll()}));
+}
+function renderChosen(){
+  const n=selected.size;$('selected-count').textContent=`${n} moment${n===1?'':'s'}`;
+  $('chosen-entries').innerHTML=n?entries().map(a=>`<div class="chosen-row"><b>${esc(a.title)}</b><label><span class="sr-only">Minutes for ${esc(a.title)}</span><input class="field mins" type="number" inputmode="numeric" min="1" max="1440" data-id="${esc(a.id)}" value="${validMinutes(a.minutes)?a.minutes:''}" placeholder="min"></label><button class="remove" type="button" data-remove="${esc(a.id)}" aria-label="Remove ${esc(a.title)}">×</button></div>`).join(''):'<p class="empty">Nothing yet. Pick a moment above.</p>';
+  document.querySelectorAll('.mins').forEach(el=>el.addEventListener('input',()=>{const a=selected.get(el.dataset.id);if(!a)return;a.minutes=el.value.trim()===''?null:Number(el.value);updateReceipt()}));
+  document.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',()=>{selected.delete(el.dataset.remove);renderAll()}));
+}
+function renderAll(){renderGrid();renderChosen();updateReceipt();updateBar()}
+
+/* ---------- Custom activity + parsing ---------- */
+function parseTime(s){const t=s.toLowerCase().replace(/[–—]/g,'-');let m=t.match(/(\d{1,2})\s*(?:hours?|hrs?|hr|h)\s*(?:and\s*)?(\d{1,2})\s*(?:minutes?|mins?|min|m)\b/);if(m)return +m[1]*60+(+m[2]);m=t.match(/\b(\d{1,2})\s*(?:and\s+a\s+half|\.5)\s*(?:hours?|hrs?|hr)\b/);if(m)return +m[1]*60+30;if(/\bhalf\s+(?:an?\s+)?hour\b/.test(t))return 30;if(/\b(?:an?|one)\s+hours?\b/.test(t))return 60;m=t.match(/\b(\d{1,3}(?:\.5)?)\s*(?:hours?|hrs?|hr|h)\b/);if(m)return Math.round(Number(m[1])*60);m=t.match(/\b(\d{1,4})\s*(?:minutes?|mins?|min|m)\b/);if(m)return +m[1];m=t.match(/\b(two|three|four|five)\s+hours?\b/);if(m)return {two:120,three:180,four:240,five:300}[m[1]];return null}
 function cleanActivity(s){return s.trim().replace(/[.!?]+$/,'').replace(/^(?:we|i|my family and i)\s+(?:have\s+)?(?:just\s+)?/i,'').replace(/^(?:today\s+)?/i,'').replace(/\s+for\s+(?:about\s+|roughly\s+|around\s+)?(?:\d+(?:\.\d+)?|an?|one|half|two|three|four|five)(?:\s+and\s+a\s+half)?\s*(?:hours?|hrs?|hr|minutes?|mins?|min)\b.*$/i,'').replace(/\s+for\s+half\s+an?\s+hour.*$/i,'').replace(/\s+/g,' ').trim()||s.trim()}
-function previewCustom(){const text=$('custom-activity').value.trim();if(!text){$('smart-preview').classList.add('hide');$('custom-error').textContent='';return}const parsed=parseTime(text),name=cleanActivity(text);$('parsed-name').value=name.slice(0,140);$('parsed-minutes').value=validMinutes(parsed)?parsed:'';$('activity-category').textContent=activityCategory(text);$('parse-hint').textContent=validMinutes(parsed)?'We picked up a time from your description. You can change it.':'Add a rough time if you remember, or leave it blank.';$('smart-preview').classList.remove('hide');$('custom-error').textContent=''}
+function previewCustom(){const text=$('custom-activity').value.trim();if(!text){$('smart-preview').hidden=true;return}const p=parseTime(text);$('parsed-name').value=cleanActivity(text).slice(0,140);$('parsed-minutes').value=validMinutes(p)?p:'';$('smart-preview').hidden=false;$('custom-msg').textContent=''}
 $('custom-activity').addEventListener('input',previewCustom);
-$('custom-activity').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('custom-activity').value.trim())$('add-custom').click()}});
-$('add-custom').addEventListener('click',()=>{const title=$('parsed-name').value.trim(),raw=$('parsed-minutes').value.trim();if(!title){$('custom-error').textContent='Add a few words about what you did.';return}if(raw&&!validMinutes(Number(raw))){$('custom-error').textContent='Please enter 1–1440 minutes, or leave time blank.';return}const id=`custom-${++customSerial}`;selected.set(id,{id,title:title.slice(0,140),minutes:raw?Number(raw):null,custom:true});$('custom-activity').value='';$('smart-preview').classList.add('hide');$('custom-error').textContent='Added to your day ♡';renderChosen();updateReceipt()});
-// Use native browser speech recognition when available. Does not record audio on our server.
+$('custom-activity').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('custom-activity').value.trim())addCustom()}});
+function addCustom(title,minutes){
+  title=(title??$('parsed-name').value).trim();const raw=minutes??$('parsed-minutes').value.trim();
+  const msg=$('custom-msg');msg.className='msg';
+  if(!title){msg.textContent='Add a few words about what you did.';msg.classList.add('err');return}
+  if(raw!==''&&raw!==null&&!validMinutes(raw)){msg.textContent='Use 1 to 1440 minutes, or leave it blank.';msg.classList.add('err');return}
+  const id=`custom-${++customSerial}`;selected.set(id,{id,title:title.slice(0,140),minutes:raw===''||raw===null?null:Number(raw),custom:true});
+  $('custom-activity').value='';$('smart-preview').hidden=true;msg.textContent='Added to your day ♡';msg.classList.add('ok');renderAll();
+}
+$('add-custom').addEventListener('click',()=>addCustom());
+
 const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SpeechAPI){$('voice-input').disabled=true;$('voice-input').title='Speech recognition unavailable in this browser';$('voice-status').textContent='Voice input is not supported in this browser. You can still type your activity.'}
-else{$('voice-input').addEventListener('click',()=>{if(recognizing)return;const recognition=new SpeechAPI();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;recognizing=true;$('voice-input').classList.add('listening');$('voice-status').textContent='Listening… tell us what you did and roughly how long.';recognition.onresult=e=>{const spoken=Array.from(e.results).map(x=>x[0].transcript).join(' ');$('custom-activity').value=spoken;previewCustom();$('voice-status').textContent='Got it! Check what we understood below.'};recognition.onerror=e=>{$('voice-status').textContent=e.error==='not-allowed'?'Microphone permission was blocked. You can still type your activity.':'Voice input didn’t work this time. Please try again or type it.'};recognition.onend=()=>{recognizing=false;$('voice-input').classList.remove('listening')};try{recognition.start()}catch(e){recognizing=false;$('voice-input').classList.remove('listening');$('voice-status').textContent='Could not start the microphone. Please type instead.'}})}
-function updateReceipt(){const list=entries();$('r-activities').innerHTML=list.length?list.map(a=>`<div class="rline"><span>${esc(a.title)}</span><span>${minutesLabel(a.minutes)}</span></div>`).join(''):'<div class="rline"><span>Your day starts here</span><span>—</span></div>';$('r-minutes').textContent=formatTotal();$('r-date').textContent=dateString();$('r-family').textContent=($('family').value||'One little thing worth remembering.').trim();$('r-moment').textContent=$('moment').value.trim();$('receipt-photo').style.display=photoData?'block':'none';if(photoData)$('receipt-photo').src=photoData}
-function wrapText(ctx,text,maxWidth){const words=String(text).split(/\s+/),lines=[];let line='';for(const word of words){const next=(line?line+' ':'')+word;if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);return lines}
-function drawWrapped(ctx,text,x,y,width,lineHeight,maxLines=4){const lines=wrapText(ctx,text,width).slice(0,maxLines);for(let l of lines){ctx.fillText(l,x,y);y+=lineHeight}return y}
-async function createCanvas(){await document.fonts.ready;const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),w=760;canvas.width=w;const items=entries(),memory=$('moment').value.trim(),family=$('family').value.trim()||'OUR LITTLE DAY';let loaded=null;if(photoData){loaded=new Image();loaded.src=photoData;try{await loaded.decode()}catch(e){loaded=null}}
-const itemLines=items.map(a=>{ctx.font='21px Noto Sans, Arial';return Math.max(1,wrapText(ctx,a.title,490).length)});const extra=itemLines.reduce((s,n)=>s+n*32+20,0);canvas.height=700+extra+(memory?130:0)+(loaded?325:0);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,canvas.height);ctx.fillStyle='#302b29';let y=90;ctx.textAlign='center';ctx.font='bold 42px Noto Sans, Arial';ctx.fillText('THE $0 RECEIPT',w/2,y);y+=34;ctx.font='17px Noto Sans, Arial';ctx.fillText('A LITTLE MEMORY FROM TODAY',w/2,y);y+=44;function rule(){ctx.strokeStyle='#b0b0b0';ctx.setLineDash([6,7]);ctx.beginPath();ctx.moveTo(58,y);ctx.lineTo(w-58,y);ctx.stroke();ctx.setLineDash([]);y+=34}rule();ctx.textAlign='left';ctx.font='17px Noto Sans, Arial';ctx.fillText(dateString(),58,y);ctx.textAlign='right';ctx.fillText('A DAY TO REMEMBER',w-58,y);y+=25;rule();ctx.font='21px Noto Sans, Arial';for(const a of items){ctx.textAlign='left';y=drawWrapped(ctx,a.title,58,y,490,32,6);ctx.textAlign='right';ctx.fillText(minutesLabel(a.minutes),w-58,y-32);y+=20}if(loaded){y+=10;const maxW=644,maxH=285,scale=Math.min(maxW/loaded.width,maxH/loaded.height),iw=loaded.width*scale,ih=loaded.height*scale;ctx.drawImage(loaded,(w-iw)/2,y,iw,ih);y+=ih+25}rule();ctx.textAlign='left';ctx.font='bold 20px Noto Sans, Arial';ctx.fillText('TIME WELL SPENT',58,y);ctx.textAlign='right';ctx.fillText(formatTotal(),w-58,y);y+=58;ctx.textAlign='left';ctx.font='bold 25px Noto Sans, Arial';ctx.fillText('YOU SPENT',58,y);ctx.textAlign='right';ctx.font='bold 53px Noto Sans, Arial';ctx.fillText('$0.00',w-58,y+9);y+=42;rule();ctx.textAlign='center';ctx.font='18px Noto Sans, Arial';if(memory){y=drawWrapped(ctx,memory,w/2,y,620,28,5);y+=8}ctx.font='bold 19px Noto Sans, Arial';y=drawWrapped(ctx,family,w/2,y,620,26,2);y+=10;ctx.font='15px Noto Sans, Arial';ctx.fillText('THANKS FOR SPENDING THIS TIME TOGETHER.',w/2,y);const cropped=document.createElement('canvas');cropped.width=w;cropped.height=Math.min(canvas.height,y+52);cropped.getContext('2d').drawImage(canvas,0,0,w,cropped.height,0,0,w,cropped.height);return cropped}
-function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-$('receipt-date').value=new Date().toLocaleDateString('en-CA');['family','moment','receipt-date'].forEach(k=>$(k).addEventListener('input',updateReceipt));$('photo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f){photoData=null;$('photo-preview').classList.add('hide');updateReceipt();return}if(!f.type.startsWith('image/')||f.size>8*1024*1024){alert('Please choose an image smaller than 8 MB.');e.target.value='';return}const reader=new FileReader();reader.onload=()=>{photoData=reader.result;$('photo-preview').src=photoData;$('photo-preview').classList.remove('hide');updateReceipt()};reader.readAsDataURL(f)});
-$('generate').addEventListener('click',()=>{if(!selected.size){$('form-error').textContent='Choose or add at least one activity first.';return}if(entries().some(a=>a.minutes!==null&&!validMinutes(a.minutes))){$('form-error').textContent='Please enter 1–1440 minutes, or leave time blank.';return}$('form-error').textContent='';generated=true;updateReceipt();$('result').classList.add('show');$('live-receipt').scrollIntoView({behavior:'smooth',block:'center'})});
-$('save-png').addEventListener('click',async()=>{if(!selected.size){alert('Pick an activity first.');return}try{const c=await createCanvas();c.toBlob(b=>b&&downloadBlob(b,'my-zero-dollar-receipt.png'),'image/png')}catch(e){alert('Could not generate the image. Please try again.')}});
-function story(){return `Our $0 Receipt: ${entries().map(a=>`${a.title}${validMinutes(a.minutes)?` (${minutesLabel(a.minutes)})`:''}`).join(', ')}. ${formatTotal()==='Not tracked'?'':`Time well spent: ${formatTotal()}. `}Receipt total: $0. A day worth remembering.`}
-async function copyText(t){try{if(!navigator.clipboard)throw Error('Unavailable');await navigator.clipboard.writeText(t);alert('Copied!')}catch(e){prompt('Copy this:',t)}}
-$('copy').addEventListener('click',()=>copyText(story()));$('share').addEventListener('click',async()=>{if(!selected.size){alert('Pick an activity first.');return}try{const c=await createCanvas(),blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)throw Error('PNG failed');const file=new File([blob],'zero-receipt.png',{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({title:'My $0 Receipt',text:story(),files:[file]})}else if(navigator.share){await navigator.share({title:'My $0 Receipt',text:story()})}else{downloadBlob(blob,'my-zero-dollar-receipt.png');alert('Receipt downloaded! You can share the image with someone.') }}catch(e){if(e.name!=='AbortError')alert('Sharing isn’t available here. Try downloading the PNG instead.')}});
-$('copy-invite').addEventListener('click',()=>copyText('Want to try The $0 Receipt with us? Pick a meaningful activity, spend a little time together, and make a receipt for the moment instead of buying something new. ♡'));
-function csvCell(v){return '"'+String(v??'').replaceAll('"','""')+'"'}$('export-survey').addEventListener('click',()=>{const data={date:$('receipt-date').value,family:$('family').value,activities:entries().map(a=>`${a.title}: ${validMinutes(a.minutes)?a.minutes+' min':'time not tracked'}`).join('; '),total_minutes:entries().reduce((s,a)=>s+(validMinutes(a.minutes)?Number(a.minutes):0),0),had_photo:Boolean(photoData),planned:document.querySelector('input[name="planned"]:checked')?.value||'',replaced:document.querySelector('input[name="replaced"]:checked')?.value||'',shopped:document.querySelector('input[name="shopped"]:checked')?.value||'',repeat:document.querySelector('input[name="repeat"]:checked')?.value||'',again:document.querySelector('input[name="again"]:checked')?.value||'',feedback:$('feedback').value};const keys=Object.keys(data),csv=keys.map(csvCell).join(',')+'\r\n'+keys.map(k=>csvCell(data[k])).join(',')+'\r\n';downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'zero-receipt-test-response.csv')});
-// Local classroom demonstration wall: no remote upload, no cross-device sync.
-const WALL_KEY='zero-receipt-demo-wall-v2';function readWall(){try{const d=JSON.parse(localStorage.getItem(WALL_KEY)||'[]');return Array.isArray(d)?d.slice(0,24):[]}catch{return []}}
-function renderWall(){const items=readWall();$('wall-count').textContent=items.length.toString();$('wall-time').textContent=items.reduce((s,item)=>s+(item.activities||[]).reduce((n,a)=>n+(validMinutes(a.minutes)?Number(a.minutes):0),0),0).toLocaleString();$('wall-grid').innerHTML=items.length?items.map(item=>`<div class="wall-card"><div class="wall-card-top"><span class="mini">$0 RECEIPT</span><span class="mini">${esc(item.date)}</span></div><h3>${esc(item.family||'A little day together')}</h3><div class="wall-list">${item.activities.map(a=>`<div><span>${esc(a.title)}</span><span>${validMinutes(a.minutes)?minutesLabel(a.minutes):'♡'}</span></div>`).join('')}</div><div class="wall-bottom"><strong>$0.00</strong><span>${esc(item.time||'Time together')}</span></div>${item.memory?`<p class="wall-memory">“${esc(item.memory)}”</p>`:''}</div>`).join(''):'<div class="wall-empty">No receipts here yet. You can add your own if you feel like sharing ♡</div>'}
-$('post-wall').addEventListener('click',()=>{if(!selected.size){$('wall-status').textContent='Make a receipt first, then you can share it here.';return}const family=$('family').value.trim()||'Someone’s day';const ok=confirm('Add this receipt to the demo wall on this device? Your activities, name, and memory note will be visible to anyone using this browser. Photos will NOT be added.');if(!ok)return;const item={id:Date.now(),date:dateString(),family,activities:entries().map(a=>({title:a.title,minutes:a.minutes})),time:formatTotal(),memory:$('moment').value.trim()};try{localStorage.setItem(WALL_KEY,JSON.stringify([item,...readWall()].slice(0,24)));$('wall-status').textContent='Added to this browser’s demo wall ♡';renderWall();$('wall').scrollIntoView({behavior:'smooth'})}catch(e){$('wall-status').textContent='Could not save here. Check your browser’s storage settings.'}});
-$('export-wall').addEventListener('click',()=>{downloadBlob(new Blob([JSON.stringify({note:'Local browser demo wall. Not verified participant data.',receipts:readWall()},null,2)],{type:'application/json'}),'zero-receipt-demo-wall.json')});
-renderGrid();renderChosen();updateReceipt();renderWall();
+if(!SpeechAPI){$('voice-input').disabled=true;$('voice-input').title='Voice input is not available in this browser'}
+else $('voice-input').addEventListener('click',()=>{
+  if(recognizing)return;const r=new SpeechAPI();r.lang='en-US';r.interimResults=false;recognizing=true;$('voice-input').classList.add('listening');$('custom-msg').className='msg';$('custom-msg').textContent='Listening… tell us what you did and roughly how long.';
+  r.onresult=e=>{$('custom-activity').value=Array.from(e.results).map(x=>x[0].transcript).join(' ');previewCustom();$('custom-msg').textContent='Got it. Check it below.'};
+  r.onerror=e=>{$('custom-msg').textContent=e.error==='not-allowed'?'Microphone blocked. You can still type it.':'Voice input didn\'t work this time. Try typing it.'};
+  r.onend=()=>{recognizing=false;$('voice-input').classList.remove('listening')};
+  try{r.start()}catch(e){recognizing=false;$('voice-input').classList.remove('listening')}
+});
 
-/* V3 experience features. Everything is stored locally; no external database. */
-const invitationURL=()=>/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'(share the website link after publishing)';
-const PLAN_KEY='zero-receipt-plan-v3';
-const smoothTo=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
-function loadPlan(){try{return JSON.parse(localStorage.getItem(PLAN_KEY)||'null')}catch{return null}}
-function planFields(){return {activity:$('plan-activity').value.trim(),date:$('plan-date').value,time:$('plan-time').value,people:$('plan-people').value.trim()}}
-function prettyPlanDate(d){if(!d)return 'a day that works for us';const date=new Date(d+'T12:00:00');return isNaN(date.getTime())?d:date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
-function planMessage(p){const when=p.date?`on ${prettyPlanDate(p.date)}${p.time?' at '+p.time:''}`:'soon';return `Hey! Want to ${p.activity.replace(/[.!?]+$/,'')} with me ${when}? I found this little $0 Receipt idea for spending time together instead of shopping. We can save a receipt of our day afterward ♡ ${invitationURL()}`}
-function renderSavedPlan(p){const el=$('saved-plan');if(!p){el.classList.add('hide');return}el.classList.remove('hide');el.innerHTML=`<b>Your plan is saved ♡</b><div>${esc(p.activity)}</div><div>${esc(prettyPlanDate(p.date))}${p.time?' · '+esc(p.time):''}${p.people?' · With '+esc(p.people):''}</div><div class="caption">You can come back later and make a receipt.</div>`}
-function showPlan(){ $('planning-panel').classList.remove('hide');$('start-plan').classList.add('active');$('start-record').classList.remove('active');smoothTo('planning-panel')}
-$('start-plan').addEventListener('click',showPlan);
-$('start-record').addEventListener('click',()=>{$('start-record').classList.add('active');$('start-plan').classList.remove('active');smoothTo('activities')});
-$('plan-date').min=new Date().toLocaleDateString('en-CA');
-const oldPlan=loadPlan();if(oldPlan){$('plan-activity').value=oldPlan.activity||'';$('plan-date').value=oldPlan.date||'';$('plan-time').value=oldPlan.time||'';$('plan-people').value=oldPlan.people||'';renderSavedPlan(oldPlan)}
-function saveCurrentPlan(){const p=planFields();if(!p.activity){$('plan-status').textContent='Tell us what you have in mind first.';return null}try{localStorage.setItem(PLAN_KEY,JSON.stringify(p));renderSavedPlan(p);$('plan-status').textContent='Saved on this device ♡';return p}catch(e){$('plan-status').textContent='This browser could not save your plan, but you can still share it.';return p}}
-$('save-plan').addEventListener('click',saveCurrentPlan);
-$('send-plan').addEventListener('click',async()=>{const p=saveCurrentPlan();if(!p)return;const msg=planMessage(p);try{if(navigator.share){await navigator.share({text:msg,title:'A little plan together'})}else await copyText(msg)}catch(e){if(e.name!=='AbortError')await copyText(msg)}});
-$('use-plan').addEventListener('click',()=>{const p=saveCurrentPlan();if(!p)return;$('custom-activity').value=p.activity;previewCustom();$('add-custom').click();$('plan-status').textContent='Added to your activities. Enjoy it first and make your receipt afterward.';smoothTo('activities')});
+/* ---------- Mood suggestions ---------- */
 const IDEAS={home:['Make a cozy dinner together','Play a board game with your family','Look through old photos together'],outside:['Go for a walk with someone','Visit a park with your family','Take the dog out together'],useful:['Fix something you have been putting off','Pass on clothes you no longer use','Help a neighbor with a small task']};
-let suggestion='';let surpriseStep=0;
-function showSuggestion(mood){const options=mood==='surprise'?[...IDEAS.home,...IDEAS.outside,...IDEAS.useful]:IDEAS[mood];if(!options)return;const i=mood==='surprise'?surpriseStep++%options.length:0;suggestion=options[i];document.querySelectorAll('.mood-btn').forEach(b=>b.classList.toggle('active',b.dataset.mood===mood));$('mood-text').textContent=suggestion;$('mood-result').classList.remove('hide')}
-document.querySelectorAll('.mood-btn').forEach(b=>b.addEventListener('click',()=>showSuggestion(b.dataset.mood)));
-$('mood-add').addEventListener('click',()=>{if(!suggestion)return;$('custom-activity').value=suggestion;previewCustom();$('add-custom').click();$('mood-result').classList.add('hide');$('invite-status').textContent='Added your idea ♡'});
-$('invite-selected').addEventListener('click',async()=>{const a=entries()[0];const what=a?a.title:'do something together';const msg=`Hey! Would you be up for ${what.charAt(0).toLowerCase()+what.slice(1)} this Black Friday? We can make a little $0 Receipt afterward to remember the day ♡ ${invitationURL()}`;try{if(navigator.share)await navigator.share({title:'Want to do something together?',text:msg});else await copyText(msg);$('invite-status').textContent='Invitation ready to share ♡'}catch(e){if(e.name!=='AbortError')await copyText(msg)}});
+let suggestion='',surpriseStep=0;
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const mood=b.dataset.mood;const opts=mood==='surprise'?[...IDEAS.home,...IDEAS.outside,...IDEAS.useful]:IDEAS[mood];suggestion=opts[mood==='surprise'?surpriseStep++%opts.length:Math.floor(Math.random()*opts.length)];document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===b));$('mood-text').textContent=suggestion;$('mood-result').hidden=false}));
+$('mood-add').addEventListener('click',()=>{if(!suggestion)return;addCustom(suggestion,'');$('mood-result').hidden=true});
 
-</script></body></html>
+/* ---------- Photo (compressed in the browser) ---------- */
+function compressImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const max=1200;const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?resolve({blob:b,dataUrl:c.toDataURL('image/jpeg',.8)}):reject(Error('compress')),'image/jpeg',.8)};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('load'))};img.src=url})}
+$('photo').addEventListener('change',async e=>{
+  const f=e.target.files?.[0];$('photo-msg').textContent='';if(!f)return;
+  if(!f.type.startsWith('image/')){$('photo-msg').textContent='Please choose an image.';e.target.value='';return}
+  if(f.size>20*1024*1024){$('photo-msg').textContent='That image is too big. Try one under 20 MB.';e.target.value='';return}
+  try{photo=await compressImage(f);$('photo-preview').src=photo.dataUrl;$('photo-preview').hidden=false;$('remove-photo').hidden=false;updateReceipt()}
+  catch{ $('photo-msg').textContent='We couldn\'t read that photo. Try another one.' }
+});
+$('remove-photo').addEventListener('click',()=>{photo={blob:null,dataUrl:null};$('photo').value='';$('photo-preview').hidden=true;$('remove-photo').hidden=true;updateReceipt()});
+
+/* ---------- Receipt ---------- */
+function updateReceipt(){
+  const list=entries();
+  $('r-activities').innerHTML=list.length?list.map(a=>`<div class="r-line"><span>${esc(a.title)}</span><span>${minutesLabel(a.minutes)}</span></div>`).join(''):'<div class="r-line"><span>Your day starts here</span><span>—</span></div>';
+  $('r-minutes').textContent=formatTotal();$('r-date').textContent=dateString();
+  $('r-family').textContent=$('family').value.trim();$('r-moment').textContent=$('moment').value.trim();
+  const rp=$('receipt-photo');if(photo.dataUrl){rp.src=photo.dataUrl;rp.hidden=false}else rp.hidden=true;
+}
+['family','moment','receipt-date'].forEach(k=>$(k).addEventListener('input',updateReceipt));
+$('receipt-date').value=new Date().toLocaleDateString('en-CA');
+
+/* ---------- PNG export ---------- */
+function wrapText(ctx,text,maxW){const words=String(text).split(/\s+/),lines=[];let line='';for(const w of words){const n=(line?line+' ':'')+w;if(ctx.measureText(n).width>maxW&&line){lines.push(line);line=w}else line=n}if(line)lines.push(line);return lines}
+function drawWrapped(ctx,text,x,y,w,lh,max=4){for(const l of wrapText(ctx,text,w).slice(0,max)){ctx.fillText(l,x,y);y+=lh}return y}
+async function createCanvas(){
+  await document.fonts.ready;const F="Inter, Arial, sans-serif";const c=document.createElement('canvas'),ctx=c.getContext('2d'),w=760;c.width=w;
+  const items=entries(),memory=$('moment').value.trim(),family=$('family').value.trim();let img=null;
+  if(photo.dataUrl){img=new Image();img.src=photo.dataUrl;try{await img.decode()}catch{img=null}}
+  ctx.font=`21px ${F}`;const extra=items.reduce((s,a)=>s+Math.max(1,wrapText(ctx,a.title,490).length)*32+20,0);
+  c.height=760+extra+(memory?130:0)+(img?440:0);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,c.height);ctx.fillStyle='#111';
+  let y=92;ctx.textAlign='center';ctx.font=`900 44px ${F}`;ctx.fillText('THE $0 RECEIPT',w/2,y);y+=34;ctx.font=`600 16px ${F}`;ctx.fillText('A LITTLE MEMORY FROM TODAY',w/2,y);y+=44;
+  const rule=()=>{ctx.strokeStyle='#9a9a9a';ctx.setLineDash([6,7]);ctx.beginPath();ctx.moveTo(58,y);ctx.lineTo(w-58,y);ctx.stroke();ctx.setLineDash([]);y+=34};
+  rule();ctx.textAlign='left';ctx.font=`500 16px ${F}`;ctx.fillText(dateString(),58,y);ctx.textAlign='right';ctx.fillText('A DAY TO REMEMBER',w-58,y);y+=25;rule();
+  ctx.font=`21px ${F}`;for(const a of items){ctx.textAlign='left';y=drawWrapped(ctx,a.title,58,y,490,32,6);ctx.textAlign='right';ctx.fillText(minutesLabel(a.minutes),w-58,y-32);y+=20}
+  if(img){const mw=644,mh=420,s=Math.min(mw/img.width,mh/img.height),iw=img.width*s,ih=img.height*s;ctx.drawImage(img,(w-iw)/2,y,iw,ih);y+=ih+30}
+  rule();ctx.textAlign='left';ctx.font=`800 20px ${F}`;ctx.fillText('TIME WELL SPENT',58,y);ctx.textAlign='right';ctx.fillText(formatTotal(),w-58,y);y+=58;
+  ctx.textAlign='left';ctx.font=`800 24px ${F}`;ctx.fillText('YOU SPENT',58,y);ctx.textAlign='right';ctx.font=`900 54px ${F}`;ctx.fillText('$0.00',w-58,y+9);y+=42;rule();
+  ctx.textAlign='center';ctx.font=`18px ${F}`;if(memory){y=drawWrapped(ctx,memory,w/2,y,620,28,5);y+=8}
+  if(family){ctx.font=`800 19px ${F}`;y=drawWrapped(ctx,family,w/2,y,620,26,2);y+=10}
+  ctx.font=`600 15px ${F}`;ctx.fillText('THANKS FOR SPENDING THIS TIME TOGETHER.',w/2,y);
+  const out=document.createElement('canvas');out.width=w;out.height=Math.min(c.height,y+52);out.getContext('2d').drawImage(c,0,0,w,out.height,0,0,w,out.height);return out;
+}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+const story=()=>`Our $0 Receipt: ${entries().map(a=>`${a.title}${validMinutes(a.minutes)?` (${minutesLabel(a.minutes)})`:''}`).join(', ')}. ${formatTotal()==='Not tracked'?'':`Time well spent: ${formatTotal()}. `}Total: $0. A day worth remembering.`;
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied ♡')}catch{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied ♡')}catch{toast('Could not copy here')}ta.remove()}}
+$('save-png').addEventListener('click',async()=>{try{const c=await createCanvas();c.toBlob(b=>b&&downloadBlob(b,'my-zero-dollar-receipt.png'),'image/png');toast('Receipt downloaded')}catch{toast('Could not make the image. Try again.')}});
+$('copy').addEventListener('click',()=>copyText(story()));
+$('share').addEventListener('click',async()=>{try{const c=await createCanvas(),blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'zero-receipt.png',{type:'image/png'});if(navigator.canShare?.({files:[file]}))await navigator.share({title:'My $0 Receipt',text:story(),files:[file]});else if(navigator.share)await navigator.share({title:'My $0 Receipt',text:story()});else{downloadBlob(blob,'my-zero-dollar-receipt.png');toast('Downloaded. Share the image from your device.')}}catch(e){if(e.name!=='AbortError')toast('Sharing isn\'t available here. Try Download.')}});
+
+/* ---------- Steps ---------- */
+const NEXT_LABEL={1:'Next: add a photo',2:'Next: see my receipt'};
+function visibility(){return document.querySelector('input[name="visibility"]:checked').value}
+function updateBar(){
+  const next=$('next');$('back').hidden=step===1||submitted;
+  if(step<3){next.textContent=NEXT_LABEL[step];next.disabled=step===1&&!selected.size;next.hidden=false}
+  else if(submitted){next.hidden=true}
+  else{next.hidden=false;const pub=visibility()==='public';next.textContent=pub?'Post to the gallery':($('research').checked?'Send my answers':'Done');next.disabled=pub&&(!$('consent').checked||!SB_READY)}
+  [1,2,3].forEach(i=>{const p=$('p'+i);p.classList.toggle('done',i<step);if(i===step)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current')});
+}
+function goTo(n){step=n;[1,2,3].forEach(i=>$('step-'+i).hidden=i!==n);updateReceipt();updateBar();$('app').scrollIntoView({behavior:'smooth',block:'start'});const h=$('step-'+n).querySelector('h3');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+$('back').addEventListener('click',()=>goTo(step-1));
+$('next').addEventListener('click',()=>{if(step<3)return goTo(step+1);submit()});
+document.querySelectorAll('input[name="visibility"]').forEach(r=>r.addEventListener('change',()=>{const pub=visibility()==='public';$('consent-wrap').hidden=!pub;$('research-wrap').hidden=pub;$('submit-msg').textContent='';updateBar()}));
+['consent','research'].forEach(id=>$(id).addEventListener('change',updateBar));
+if(!SB_READY)$('not-connected').hidden=false;
+
+/* ---------- Submit ---------- */
+function surveyAnswers(){const o={};['planned','replaced','shopped','again'].forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`)?.value;if(v)o[k]=v});const f=$('feedback').value.trim();if(f)o.feedback=f.slice(0,400);return o}
+async function submit(){
+  const msg=$('submit-msg');msg.className='msg';msg.textContent='';
+  const pub=visibility()==='public';
+  if(!pub&&!$('research').checked){finish('Saved just for you ♡','Nothing was uploaded. Download or share your receipt anytime.',false);return}
+  if(!SB_READY){msg.classList.add('err');msg.textContent='The gallery isn\'t connected yet. You can still download or share your receipt.';return}
+  if(pub&&!$('consent').checked){msg.classList.add('err');msg.textContent='Please check the consent box to post publicly.';return}
+  const next=$('next');next.disabled=true;next.textContent=pub?'Posting…':'Sending…';
+  try{
+    let photo_url=null;
+    if(pub&&photo.blob){
+      const path=`${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.jpg`;
+      const up=await sb.storage.from('receipt-photos').upload(path,photo.blob,{contentType:'image/jpeg',upsert:false});
+      if(up.error)throw up.error;
+      photo_url=sb.storage.from('receipt-photos').getPublicUrl(path).data.publicUrl;
+    }
+    const acts=entries().map(a=>({id:a.custom?'custom':a.id,title:pub||!a.custom?a.title:'Your own idea',minutes:validMinutes(a.minutes)?Number(a.minutes):null}));
+    const row={receipt_date:$('receipt-date').value||null,activities:acts,total_minutes:totalMinutes(),is_public:pub,consent:pub,survey:surveyAnswers(),
+      name:pub?($('family').value.trim()||null):null,memory:pub?($('moment').value.trim()||null):null,photo_url};
+    const {error}=await sb.from('receipts').insert(row);
+    if(error)throw error;
+    pub?finish('You\'re on the gallery ♡','Thanks for spending the day this way.',true):finish('Thanks for helping our research ♡','Your answers were sent anonymously. Your receipt stays with you.',false);
+  }catch(e){console.error(e);msg.classList.add('err');msg.textContent='Something went wrong while sending. Check your connection and try again.';updateBar()}
+}
+function finish(title,text,showGallery){submitted=true;$('done-title').textContent=title;$('done-text').textContent=text;$('done-panel').querySelector('a').hidden=!showGallery;$('done-panel').hidden=false;document.querySelectorAll('.choice input,#consent,#research').forEach(i=>i.disabled=true);updateBar();$('done-panel').scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ---------- Plan & invite (secondary) ---------- */
+const PLAN_KEY='zero-receipt-plan-v4';
+const siteURL=()=>/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'';
+function loadPlan(){try{return JSON.parse(localStorage.getItem(PLAN_KEY)||'null')}catch{return null}}
+const planFields=()=>({activity:$('plan-activity').value.trim(),date:$('plan-date').value,time:$('plan-time').value,people:$('plan-people').value.trim()});
+function prettyDate(d){if(!d)return '';const t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+function planMessage(p){const when=p.date?` on ${prettyDate(p.date)}${p.time?' at '+p.time:''}`:' soon';return `Hey! Want to ${p.activity.replace(/[.!?]+$/,'').replace(/^./,c=>c.toLowerCase())} with me${when}? Spending the day together instead of shopping. We can make a $0 Receipt of it afterward ♡ ${siteURL()}`.trim()}
+function renderSaved(p){const el=$('saved-plan');if(!p){el.hidden=true;return}el.hidden=false;el.innerHTML=`<b>Saved ♡</b> ${esc(p.activity)}${p.date?' · '+esc(prettyDate(p.date)):''}${p.time?' · '+esc(p.time):''}${p.people?' · with '+esc(p.people):''}`}
+function savePlan(){const p=planFields();if(!p.activity){$('plan-status').className='msg err';$('plan-status').textContent='Tell us what you have in mind first.';return null}try{localStorage.setItem(PLAN_KEY,JSON.stringify(p))}catch{}renderSaved(p);$('plan-status').className='msg ok';$('plan-status').textContent='Saved on this device.';return p}
+$('open-plan').addEventListener('click',()=>{const d=$('plan-dialog');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+$('close-plan').addEventListener('click',()=>$('plan-dialog').close());
+$('plan-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('plan-date').min=new Date().toLocaleDateString('en-CA');
+const oldPlan=loadPlan();if(oldPlan){$('plan-activity').value=oldPlan.activity||'';$('plan-date').value=oldPlan.date||'';$('plan-time').value=oldPlan.time||'';$('plan-people').value=oldPlan.people||'';renderSaved(oldPlan)}
+$('save-plan').addEventListener('click',savePlan);
+$('send-plan').addEventListener('click',async()=>{const p=savePlan();if(!p)return;const m=planMessage(p);try{if(navigator.share)await navigator.share({title:'A little plan together',text:m});else await copyText(m)}catch(e){if(e.name!=='AbortError')await copyText(m)}});
+$('use-plan').addEventListener('click',()=>{const p=savePlan();if(!p)return;addCustom(p.activity,'');$('plan-dialog').close();if(step!==1)goTo(1);else $('app').scrollIntoView({behavior:'smooth'});toast('Added to your day ♡')});
+
+renderAll();
+</script>
+</body>
+</html>
