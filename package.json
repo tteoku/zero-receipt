@@ -1,0 +1,9 @@
+{
+  "name": "zero-receipt-gallery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The $0 Receipt public gallery on Netlify Functions and Netlify Blobs",
+  "engines": { "node": ">=20" },
+  "dependencies": { "@netlify/blobs": "^11.1.6" }
+}
