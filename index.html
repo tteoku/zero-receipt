@@ -433,20 +433,22 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* The $0 Receipt — high-fidelity prototype
    Photos and receipts are only uploaded when the visitor chooses the public gallery. */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- Supabase ---------- */
-const CFG = window.ZR_CONFIG || {};
-const SB_READY = !!(window.supabase && CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY &&
-  !/^YOUR_/.test(CFG.SUPABASE_URL) && !/^YOUR_/.test(CFG.SUPABASE_ANON_KEY));
-const sb = SB_READY ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
-
+/* ---------- Shared gallery (Netlify Functions + Blobs) ---------- */
+const GALLERY_API = '/.netlify/functions/receipts';
+async function sendGalleryRequest(payload){
+  let response;
+  try{response=await fetch(GALLERY_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})}
+  catch{throw new Error('Could not reach the gallery. Please check your connection.')}
+  let body={};try{body=await response.json()}catch{}
+  if(!response.ok)throw new Error(body.error||'The gallery could not save your receipt right now.');
+  return body;
+}
 /* ---------- Toast ---------- */
 let toastTimer;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -579,7 +581,7 @@ function updateBar(){
   const next=$('next');$('back').hidden=step===1||submitted;
   if(step<3){next.textContent=NEXT_LABEL[step];next.disabled=step===1&&!selected.size;next.hidden=false}
   else if(submitted){next.hidden=true}
-  else{next.hidden=false;const pub=visibility()==='public';next.textContent=pub?'Post to the gallery':($('research').checked?'Send my answers':'Done');next.disabled=pub&&(!$('consent').checked||!SB_READY)}
+  else{next.hidden=false;const pub=visibility()==='public';next.textContent=pub?'Post to the gallery':($('research').checked?'Send my answers':'Done');next.disabled=pub&&!$('consent').checked}
   [1,2,3].forEach(i=>{const p=$('p'+i);p.classList.toggle('done',i<step);if(i===step)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current')});
 }
 function goTo(n){step=n;[1,2,3].forEach(i=>$('step-'+i).hidden=i!==n);updateReceipt();updateBar();$('app').scrollIntoView({behavior:'smooth',block:'start'});const h=$('step-'+n).querySelector('h3');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
@@ -587,7 +589,7 @@ $('back').addEventListener('click',()=>goTo(step-1));
 $('next').addEventListener('click',()=>{if(step<3)return goTo(step+1);submit()});
 document.querySelectorAll('input[name="visibility"]').forEach(r=>r.addEventListener('change',()=>{const pub=visibility()==='public';$('consent-wrap').hidden=!pub;$('research-wrap').hidden=pub;$('submit-msg').textContent='';updateBar()}));
 ['consent','research'].forEach(id=>$(id).addEventListener('change',updateBar));
-if(!SB_READY)$('not-connected').hidden=false;
+// The server is checked when publishing; no keys need to be configured in the browser.
 
 /* ---------- Submit ---------- */
 function surveyAnswers(){const o={};['planned','replaced','shopped','again'].forEach(k=>{const v=document.querySelector(`input[name="${k}"]:checked`)?.value;if(v)o[k]=v});const f=$('feedback').value.trim();if(f)o.feedback=f.slice(0,400);return o}
@@ -595,24 +597,16 @@ async function submit(){
   const msg=$('submit-msg');msg.className='msg';msg.textContent='';
   const pub=visibility()==='public';
   if(!pub&&!$('research').checked){finish('Saved just for you ♡','Nothing was uploaded. Download or share your receipt anytime.',false);return}
-  if(!SB_READY){msg.classList.add('err');msg.textContent='The gallery isn\'t connected yet. You can still download or share your receipt.';return}
   if(pub&&!$('consent').checked){msg.classList.add('err');msg.textContent='Please check the consent box to post publicly.';return}
   const next=$('next');next.disabled=true;next.textContent=pub?'Posting…':'Sending…';
   try{
-    let photo_url=null;
-    if(pub&&photo.blob){
-      const path=`${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.jpg`;
-      const up=await sb.storage.from('receipt-photos').upload(path,photo.blob,{contentType:'image/jpeg',upsert:false});
-      if(up.error)throw up.error;
-      photo_url=sb.storage.from('receipt-photos').getPublicUrl(path).data.publicUrl;
-    }
-    const acts=entries().map(a=>({id:a.custom?'custom':a.id,title:pub||!a.custom?a.title:'Your own idea',minutes:validMinutes(a.minutes)?Number(a.minutes):null}));
-    const row={receipt_date:$('receipt-date').value||null,activities:acts,total_minutes:totalMinutes(),is_public:pub,consent:pub,survey:surveyAnswers(),
-      name:pub?($('family').value.trim()||null):null,memory:pub?($('moment').value.trim()||null):null,photo_url};
-    const {error}=await sb.from('receipts').insert(row);
-    if(error)throw error;
+    const acts=entries().map(a=>({id:a.custom?'custom':a.id,title:pub||!a.custom?a.title:'Custom activity',minutes:validMinutes(a.minutes)?Number(a.minutes):null}));
+    const row={receipt_date:$('receipt-date').value||null,activities:acts,is_public:pub,consent:pub,survey:surveyAnswers(),
+      name:pub?($('family').value.trim()||null):null,memory:pub?($('moment').value.trim()||null):null,
+      photo:pub&&photo.dataUrl?photo.dataUrl:null};
+    await sendGalleryRequest(row);
     pub?finish('You\'re on the gallery ♡','Thanks for spending the day this way.',true):finish('Thanks for helping our research ♡','Your answers were sent anonymously. Your receipt stays with you.',false);
-  }catch(e){console.error(e);msg.classList.add('err');msg.textContent='Something went wrong while sending. Check your connection and try again.';updateBar()}
+  }catch(e){console.error(e);msg.classList.add('err');msg.textContent=e.message||'Could not post your receipt. Please try again.';updateBar()}
 }
 function finish(title,text,showGallery){submitted=true;$('done-title').textContent=title;$('done-text').textContent=text;$('done-panel').querySelector('a').hidden=!showGallery;$('done-panel').hidden=false;document.querySelectorAll('.choice input,#consent,#research').forEach(i=>i.disabled=true);updateBar();$('done-panel').scrollIntoView({behavior:'smooth',block:'center'})}
 

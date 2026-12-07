@@ -108,14 +108,16 @@ main{max-width:1200px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 40px}
   <p>The $0 Receipt · A student design research project at The New School · Background video: Pexels.</p>
 </footer>
 
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CFG=window.ZR_CONFIG||{};
-const READY=!!(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!/^YOUR_/.test(CFG.SUPABASE_URL)&&!/^YOUR_/.test(CFG.SUPABASE_ANON_KEY));
-const sb=READY?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const GALLERY_API='/.netlify/functions/receipts';
+async function getGallery(params={}){
+  const query=new URLSearchParams(params),response=await fetch(`${GALLERY_API}?${query}`,{cache:'no-store'});
+  let body={};try{body=await response.json()}catch{}
+  if(!response.ok)throw new Error(body.error||'Gallery is temporarily unavailable.');
+  return body;
+}
 const PAGE=24;
 const LABELS={walk:'Take a walk together',cook:'Cook something together',repair:'Fix something',pass:'Pass something along',unplug:'Put the phones away',kind:'Help someone out',custom:'Their own ideas'};
 let loaded=[],exhausted=false,busy=false;
@@ -145,13 +147,12 @@ function render(){
   $('status').textContent=loaded.length?`Showing ${loaded.length} receipt${loaded.length===1?'':'s'}, newest first.`:'';
 }
 async function fetchPage(from,to){
-  const {data,error}=await sb.from('receipts').select('id,created_at,name,receipt_date,activities,total_minutes,memory,photo_url').order('created_at',{ascending:false}).range(from,to);
-  if(error)throw error;return data||[];
+  const response=await getGallery({offset:from,limit:to-from+1});return response.data||[];
 }
 async function loadMore(){
   if(busy||exhausted)return;busy=true;$('more').disabled=true;$('more').textContent='Loading…';
   try{const rows=await fetchPage(loaded.length,loaded.length+PAGE-1);const ids=new Set(loaded.map(r=>r.id));loaded.push(...rows.filter(r=>!ids.has(r.id)));if(rows.length<PAGE)exhausted=true;render()}
-  catch(e){console.error(e);$('status').textContent='We couldn\'t load more receipts. Try again in a moment.'}
+  catch(e){console.error(e);$('status').textContent='Gallery is temporarily unavailable. Please check the latest deploy and try again.'}
   busy=false;$('more').disabled=false;$('more').textContent='Load more';
 }
 async function refreshNew(){
@@ -160,7 +161,7 @@ async function refreshNew(){
 }
 async function loadStats(){
   try{
-    const {data,error}=await sb.rpc('receipt_stats');if(error)throw error;
+    const data=await getGallery({stats:1});
     $('s-receipts').textContent=(data.total||0).toLocaleString('en-US');
     $('s-minutes').textContent=mins(data.minutes);
     const top=(data.top_moments||[]).filter(t=>LABELS[t.id]).slice(0,3);
@@ -169,13 +170,8 @@ async function loadStats(){
 }
 $('more').addEventListener('click',loadMore);
 
-if(!READY){
-  $('status').textContent='';$('empty-title').textContent='The gallery isn\'t connected yet';
-  $('empty-text').textContent='Once it\'s live, receipts people choose to share will show up here.';$('empty').hidden=false;
-}else{
-  Promise.all([loadMore(),loadStats()]);
-  setInterval(()=>{if(!document.hidden){refreshNew();loadStats()}},60000);
-}
+Promise.all([loadMore(),loadStats()]).catch(e=>console.error(e));
+setInterval(()=>{if(!document.hidden){refreshNew();loadStats()}},12000);
 </script>
 </body>
 </html>
